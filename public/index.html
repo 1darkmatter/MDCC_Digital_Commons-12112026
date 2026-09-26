@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161b21">
+  <meta name="description" content="MDCC Digital Commons: events, ASL classes, resources and community media.">
+  <link rel="icon" href="assets/mdcc-logomark.jpg" type="image/jpeg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/app.css">
+  <title>MDCC Digital Commons</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="rail" aria-label="Application navigation">
+      <a class="brand" href="#home"><img src="assets/mdcc-logomark.jpg" alt="" width="48" height="48"><span><strong>MDCC</strong><small>Digital Commons</small></span></a>
+      <nav id="nav" aria-label="Main navigation"></nav>
+      <div class="rail-bottom"><span class="status-dot" aria-hidden="true"></span> Community first. Access for all.<br><a href="https://www.deafmdcc.org/" target="_blank" rel="noopener">Official MDCC website ↗</a></div>
+    </aside>
+    <div class="content">
+      <header class="topbar"><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button><span class="eyebrow">Maryland Deaf Community Center</span><div class="top-actions"><button id="install" class="ghost" hidden>Install app</button><button id="sign-in" class="ghost">Admin sign in</button></div></header>
+      <main id="main" tabindex="-1"></main>
+      <footer class="footer">MDCC Digital Commons · 720 N East St, Frederick, MD 21701 · <a href="mailto:info@deafmdcc.org">Contact MDCC</a><span>Community prototype · Confirm details on the official website</span></footer>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

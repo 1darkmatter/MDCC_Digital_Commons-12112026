@@ -1,0 +1,13 @@
+{
+  "name": "mdcc-digital-commons-node",
+  "version": "1.0.0",
+  "private": true,
+  "main": "server.js",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "build": "node scripts/check.js",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {}
+}

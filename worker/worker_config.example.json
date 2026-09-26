@@ -1,0 +1,21 @@
+{
+  "app_url": "https://YOUR-GODADDY-PREVIEW-URL/",
+  "api_path": "api",
+  "worker_token": "PASTE_THE_SAME_TOKEN_FROM_API_CONFIG_PHP",
+  "worker_id": "midnight-gpu-1",
+  "comfy_url": "http://127.0.0.1:8188/",
+  "workflow_path": "C:/path/to/exported_api_workflow.json",
+  "prompt_node": "REPLACE_WITH_NODE_ID",
+  "prompt_input": "prompt",
+  "reference_nodes": ["IMAGE_NODE_1", "IMAGE_NODE_2", "IMAGE_NODE_3", "IMAGE_NODE_4"],
+  "reference_input": "image",
+  "resolution_node": "",
+  "resolution_width_input": "width",
+  "resolution_height_input": "height",
+  "length_node": "",
+  "length_input": "length",
+  "frames_per_second": 24,
+  "output_node": "",
+  "poll_seconds": 15,
+  "generation_timeout_seconds": 21600
+}
