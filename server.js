@@ -5,14 +5,15 @@ const fs=require('node:fs');
 const crypto=require('node:crypto');
 const {Readable}=require('node:stream');
 const {Repository}=require('./repository');
+const {handleCsvApi}=require('./csv-api');
 
 const PUBLIC=path.join(__dirname,'public');
-const STATIC=new Map([['/','index.html'],['/index.html','index.html'],['/sw.js','sw.js'],['/manifest.webmanifest','manifest.webmanifest'],...['app.js','app.css','mdcc-logomark.jpg','icon-192.png','icon-512.png'].map(n=>['/assets/'+n,'assets/'+n])]);
+const STATIC=new Map([['/','index.html'],['/index.html','index.html'],['/sw.js','sw.js'],['/manifest.webmanifest','manifest.webmanifest'],...['app.js','csv.js','app.css','mdcc-logomark.jpg','icon-192.png','icon-512.png'].map(n=>['/assets/'+n,'assets/'+n])]);
 const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webmanifest':'application/manifest+json'};
 const MAX_JSON=20000,MAX_MULTIPART=220*1024*1024,MAX_VIDEO=200*1024*1024,MAX_IMAGE=8*1024*1024;
 const attempts=new Map();
-class HttpError extends Error{constructor(status,message){super(message);this.status=status;}}
-const bad=(status,message)=>{throw new HttpError(status,message)};
+class HttpError extends Error{constructor(status,message,errors){super(message);this.status=status;this.errors=errors;}}
+const bad=(status,message,errors)=>{throw new HttpError(status,message,errors)};
 function config(env){
   if(!env.SESSION_SECRET||env.SESSION_SECRET.length<32||!env.WORKER_TOKEN||env.WORKER_TOKEN.length<32||!env.ADMIN_EMAIL||!env.ADMIN_PASSWORD_HASH?.startsWith('scrypt:'))return null;
   return env;
@@ -49,8 +50,8 @@ function intId(value){const n=Number(value);if(!Number.isSafeInteger(n)||n<1)bad
 function validText(value,max,label){if(typeof value!=='string'||!value.trim()||value.trim().length>max)bad(400,`${label} is required (maximum ${max} characters).`);return value.trim();}
 function imageType(bytes){if(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)return ['image/jpeg','jpg'];if(bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))return ['image/png','png'];if(bytes.toString('ascii',0,4)==='RIFF'&&bytes.toString('ascii',8,12)==='WEBP')return ['image/webp','webp'];return null;}
 async function readBuffer(req,max){const parts=[];let size=0;for await(const p of req){size+=p.length;if(size>max)bad(413,'Upload exceeds the size limit.');parts.push(p);}return Buffer.concat(parts);}
-async function body(req){const raw=await readBuffer(req,MAX_JSON);try{const b=JSON.parse(raw.toString('utf8'));if(b&&typeof b==='object'&&!Array.isArray(b))return b;}catch{}bad(400,'Invalid JSON.');}
-async function form(req){const raw=await readBuffer(req,MAX_MULTIPART);try{const r=new Request('http://localhost/',{method:'POST',headers:{'content-type':req.headers['content-type']||''},body:raw});return await r.formData();}catch{bad(400,'Invalid multipart upload.');}}
+async function body(req,max=MAX_JSON){const raw=await readBuffer(req,max);try{const b=JSON.parse(raw.toString('utf8'));if(b&&typeof b==='object'&&!Array.isArray(b))return b;}catch{}bad(400,'Invalid JSON.');}
+async function form(req,max=MAX_MULTIPART){const raw=await readBuffer(req,max);try{const r=new Request('http://localhost/',{method:'POST',headers:{'content-type':req.headers['content-type']||''},body:raw});return await r.formData();}catch{bad(400,'Invalid multipart upload.');}}
 function staticFile(req,res,pathname){const rel=STATIC.get(pathname);if(!rel)return false;const file=path.join(PUBLIC,rel);const data=fs.readFileSync(file);res.writeHead(200,{'Content-Type':TYPES[path.extname(file)]||'application/octet-stream','Content-Length':data.length,'Cache-Control':rel==='index.html'?'no-cache':'public, max-age=3600','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);return true;}
 function loginLimit(req){const key=req.socket.remoteAddress||'unknown';const now=Date.now();const old=attempts.get(key)||[];const recent=old.filter(t=>now-t<600000);if(recent.length>=8)bad(429,'Too many attempts. Try later.');recent.push(now);attempts.set(key,recent);}
 function loginCookie(req,env){const expiry=Date.now()+8*3600000,nonce=crypto.randomBytes(24).toString('hex');return `mdcc_auth=${expiry}.${nonce}.${sign(env.SESSION_SECRET,`auth:${expiry}:${nonce}`)}; Path=/; SameSite=Strict; HttpOnly${req.socket.encrypted||req.headers['x-forwarded-proto']==='https'?'; Secure':''}`;}
@@ -61,6 +62,7 @@ async function handleApi(req,res,url,repo,env){
   const action=url.searchParams.get('action')||'bootstrap';
   if(['next','reference','complete','failed'].includes(action))requireWorker(req,env);
   const token=['next','reference','complete','failed'].includes(action)?'':csrf(req,res,env);
+  if(action.startsWith('csv-'))return handleCsvApi({req,res,url,repo,env,helpers:{bad,requireAdmin,checkCsrf,post,body,form,json,imageType}});
   switch(action){
     case 'bootstrap':return json(res,{ok:true,items:await repo.items(),auth:auth(req,env),csrf:token});
     case 'login':{
@@ -155,7 +157,7 @@ function createServer(env=process.env,repoOverride){
       bad(404,'Not found.');
     }catch(err){
       if(!(err instanceof HttpError))console.error('MDCC server:',err);
-      if(!res.headersSent)json(res,{ok:false,error:err instanceof HttpError?err.message:'Server error. Check runtime logs.'},err instanceof HttpError?err.status:500);
+      if(!res.headersSent)json(res,{ok:false,error:err instanceof HttpError?err.message:'Server error. Check runtime logs.',...(err instanceof HttpError&&err.errors?{errors:err.errors}:{})},err instanceof HttpError?err.status:500);
       else res.destroy();
     }
   });

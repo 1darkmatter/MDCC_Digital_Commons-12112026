@@ -1,8 +1,8 @@
 {
   "app_url": "https://YOUR-GODADDY-PREVIEW-URL/",
   "api_path": "api",
-  "worker_token": "PASTE_THE_SAME_TOKEN_FROM_API_CONFIG_PHP",
-  "worker_id": "midnight-gpu-1",
+  "worker_token": "PASTE_THE_SAME_WORKER_TOKEN_FROM_SERVER_ENVIRONMENT",
+  "worker_id": "mdcc-worker-1",
   "comfy_url": "http://127.0.0.1:8188/",
   "workflow_path": "C:/path/to/exported_api_workflow.json",
   "prompt_node": "REPLACE_WITH_NODE_ID",

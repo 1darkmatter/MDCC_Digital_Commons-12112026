@@ -3,7 +3,7 @@ const path = require('node:path');
 const pkg = require('../package.json');
 for (const field of ['name','version','main']) if (!pkg[field]) throw Error(`Missing package.json ${field}`);
 for (const field of ['build','start']) if (!pkg.scripts?.[field]) throw Error(`Missing ${field} script`);
-for (const asset of ['server.js','public/index.html','public/assets/app.js','public/assets/app.css','public/sw.js','public/manifest.webmanifest','worker/worker.py','schema.sql']) {
+for (const asset of ['server.js','csv-api.js','public/index.html','public/assets/csv.js','public/assets/app.js','public/assets/app.css','public/sw.js','public/manifest.webmanifest','worker/worker.py','schema.sql','migrations/001_csv_batches.sql']) {
   if (!fs.existsSync(path.join(__dirname,'..',asset))) throw Error(`Missing ${asset}`);
 }
 console.log('GoDaddy Node.js package layout: PASS');

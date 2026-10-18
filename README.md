@@ -1,5 +1,7 @@
 # MDCC Digital Commons: GoDaddy Node.js Hosting edition
 
+CSV administration is available in the existing protected Admin dashboard. See [CSV-UPGRADE.md](CSV-UPGRADE.md) for the required database migration, CSV workflow, verification results, and execution limits.
+
 This is a **separate package** from the earlier cPanel/PHP build. Upload this ZIP using **GoDaddy Node.js Hosting → Upload ZIP**, not cPanel File Manager. The ZIP has `package.json` and `server.js` at its root. The app serves a preview without secrets; admin editing and REF2V activate after the database, private storage and secrets are connected.
 
 ## Architecture
