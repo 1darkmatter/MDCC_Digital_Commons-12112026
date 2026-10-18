@@ -1,6 +1,7 @@
 'use strict';
 const {createHash, randomUUID} = require('node:crypto');
 const csv = require('./public/assets/csv');
+const {LIBRARY_REFERENCE}=require('./characters-api');
 const ASPECTS = {'9:16':'portrait','16:9':'landscape','1:1':'square'};
 const MAX_IMAGE = 8 * 1024 * 1024;
 
@@ -12,7 +13,7 @@ function readiness(rows) {
     if (row.motion_reference.trim()) issue('motion_reference', 'The current local worker has no motion-video mapping. Keep this row as a draft until that mapping is configured.');
     if (![5,10,15].includes(row.duration)) issue('duration', 'The current local worker supports 5, 10, or 15 seconds.');
     if (!row.character_reference.trim()) issue('character_reference', 'Enter the filename of an approved reference image, then attach that image when queueing.');
-    else if (/[\\/:\u0000-\u001f]/.test(row.character_reference) || ['.','..'].includes(row.character_reference)) issue('character_reference', 'Use an image filename, without a folder path or URL.');
+    else if (!LIBRARY_REFERENCE.test(row.character_reference) && (/[\\/:\u0000-\u001f]/.test(row.character_reference) || ['.','..'].includes(row.character_reference))) issue('character_reference', 'Use an image filename or select a saved Character Library reference.');
   });
   return {ready:errors.length === 0, errors};
 }
@@ -66,7 +67,13 @@ async function handleCsvApi({req,res,url,repo,env,helpers:h}) {
   if (action === 'csv-batch') {
     get();
     const batch = await load(idValue(url.searchParams.get('id')));
-    return h.json(res,{ok:true,batch:publicBatch(batch),readiness:readiness(batch.rows)});
+    const status=readiness(batch.rows);
+    for(const [index,row] of batch.rows.entries()) {
+      const match=LIBRARY_REFERENCE.exec(row.character_reference);
+      if(match&&!await repo.character(match[1]))status.errors.push({row:index+2,field:'character_reference',message:'Saved Character Library reference was not found. Select an available reference.'});
+    }
+    status.ready=status.errors.length===0;
+    return h.json(res,{ok:true,batch:publicBatch(batch),readiness:status});
   }
   if (action === 'csv-source') {
     get();
@@ -101,7 +108,14 @@ async function handleCsvApi({req,res,url,repo,env,helpers:h}) {
     if (!mime) h.bad(400,`${file.name}: use a JPEG, PNG, or WEBP image.`);
     prepared.set(file.name,{bytes,mime});
   }
-  const missing = batch.rows.flatMap((row,index)=>prepared.has(row.character_reference)?[]:[{row:index+2,field:'character_reference',message:`Attach the image named ${row.character_reference}.`}]);
+  for(const reference of new Set(batch.rows.map(row=>row.character_reference))) {
+    const match=LIBRARY_REFERENCE.exec(reference);
+    if(!match)continue;
+    prepared.delete(reference);
+    const character=await repo.character(match[1]);
+    if(character)prepared.set(reference,{library:{slot:1,path:character.path,mime:character.mime}});
+  }
+  const missing = batch.rows.flatMap((row,index)=>prepared.has(row.character_reference)?[]:[{row:index+2,field:'character_reference',message:LIBRARY_REFERENCE.test(row.character_reference)?'Saved Character Library reference was not found.':`Attach the image named ${row.character_reference}.`}]);
   if (missing.length) h.bad(400,'Some reference images are missing.',missing);
 
   batch = await repo.lockCsvBatch(id);
@@ -115,6 +129,7 @@ async function handleCsvApi({req,res,url,repo,env,helpers:h}) {
   try {
     const attempt = randomUUID();
     for (const name of new Set(batch.rows.map(row=>row.character_reference))) {
+      if(prepared.get(name).library){refs.set(name,prepared.get(name).library);continue;}
       const {bytes,mime} = prepared.get(name);
       const key = `refs/csv-${id}/${attempt}/${refs.size+1}.${mime[1]}`;
       // Record attempted paths too: a failed upload response may follow a successful write.
