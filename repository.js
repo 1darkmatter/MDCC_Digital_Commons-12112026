@@ -19,14 +19,23 @@ class Repository {
   items(){return this.query('items',{select:'id,type,title,category,body,url',order:'id.desc',limit:'250'});}
   addItem(value){return this.query('items',{},'POST',value).then(rows=>rows[0]);}
   deleteItem(id){return this.query('items',{id:`eq.${id}`},'DELETE').then(()=>true);}
-  jobs(){return this.query('generation_jobs',{select:'id,title,aspect,seconds,status,error,workflow_sha256,created_at',order:'id.desc',limit:'100'});}
+  jobs(){return this.query('generation_jobs',{select:'id,title,aspect,seconds,status,error,workflow_sha256,created_at,scene_id,engine,character,csv_batch_id',order:'id.desc',limit:'100'});}
   createJob(value){return this.query('generation_jobs',{},'POST',value).then(rows=>rows[0]);}
+  // One PostgREST array insert is one database transaction: all rows or none.
+  createJobs(values){return this.query('generation_jobs',{},'POST',values);}
+  jobsForCsvBatch(id){return this.query('generation_jobs',{csv_batch_id:`eq.${id}`,select:'id',order:'id.asc'});}
+  createCsvBatch(value){return this.query('csv_batches',{},'POST',value).then(rows=>rows[0]);}
+  csvBatchByHash(hash){return this.query('csv_batches',{source_sha256:`eq.${hash}`,select:'*',limit:'1'}).then(rows=>rows[0]||null);}
+  csvBatch(id){return this.query('csv_batches',{id:`eq.${id}`,select:'*',limit:'1'}).then(rows=>rows[0]||null);}
+  csvBatches(){return this.query('csv_batches',{select:'id,filename,rows,created_at,job_ids',order:'created_at.desc',limit:'100'});}
+  lockCsvBatch(id){return this.query('csv_batches',{id:`eq.${id}`,submitting:'eq.false',job_ids:'eq.[]'},'PATCH',{submitting:true}).then(rows=>rows[0]||null);}
+  updateCsvBatch(id,value){return this.query('csv_batches',{id:`eq.${id}`},'PATCH',value).then(rows=>rows[0]||null);}
   job(id){return this.query('generation_jobs',{id:`eq.${id}`,select:'*',limit:'1'}).then(rows=>rows[0]||null);}
   updateJob(id,value,expected){return this.query('generation_jobs',{id:`eq.${id}`,...(expected?{status:`eq.${expected}`}:{})},'PATCH',{...value,updated_at:new Date().toISOString()}).then(rows=>rows[0]||null);}
   async claim(workerId){
     // Conditional PATCH ensures two workers cannot claim the same queued row.
     for(let attempt=0;attempt<5;attempt++){
-      const rows=await this.query('generation_jobs',{select:'*',status:'eq.queued',order:'created_at.asc',limit:'1'});
+      const rows=await this.query('generation_jobs',{select:'*',status:'eq.queued',engine:'eq.local_h3',order:'created_at.asc',limit:'1'});
       if(!rows.length)return null;
       const claimed=await this.updateJob(rows[0].id,{status:'running',worker_id:workerId},'queued');
       if(claimed)return claimed;
