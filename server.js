@@ -6,6 +6,7 @@ const crypto=require('node:crypto');
 const {Readable}=require('node:stream');
 const {Repository}=require('./repository');
 const {handleCsvApi}=require('./csv-api');
+const {handleCharactersApi}=require('./characters-api');
 
 const PUBLIC=path.join(__dirname,'public');
 const STATIC=new Map([['/','index.html'],['/index.html','index.html'],['/sw.js','sw.js'],['/manifest.webmanifest','manifest.webmanifest'],...['app.js','csv.js','app.css','mdcc-logomark.jpg','icon-192.png','icon-512.png'].map(n=>['/assets/'+n,'assets/'+n])]);
@@ -63,6 +64,7 @@ async function handleApi(req,res,url,repo,env){
   if(['next','reference','complete','failed'].includes(action))requireWorker(req,env);
   const token=['next','reference','complete','failed'].includes(action)?'':csrf(req,res,env);
   if(action.startsWith('csv-'))return handleCsvApi({req,res,url,repo,env,helpers:{bad,requireAdmin,checkCsrf,post,body,form,json,imageType}});
+  if(['characters','character-create','character-image'].includes(action))return handleCharactersApi({req,res,url,repo,env,helpers:{bad,requireAdmin,checkCsrf,post,form,json,imageType,validText}});
   switch(action){
     case 'bootstrap':return json(res,{ok:true,items:await repo.items(),auth:auth(req,env),csrf:token});
     case 'login':{

@@ -21,6 +21,9 @@ class Repository {
   deleteItem(id){return this.query('items',{id:`eq.${id}`},'DELETE').then(()=>true);}
   jobs(){return this.query('generation_jobs',{select:'id,title,aspect,seconds,status,error,workflow_sha256,created_at,scene_id,engine,character,csv_batch_id',order:'id.desc',limit:'100'});}
   createJob(value){return this.query('generation_jobs',{},'POST',value).then(rows=>rows[0]);}
+  characters(){return this.query('characters',{select:'id,name,notes,filename,created_at',order:'created_at.desc'});}
+  character(id){return this.query('characters',{id:`eq.${id}`,select:'*',limit:'1'}).then(rows=>rows[0]||null);}
+  createCharacter(value){return this.query('characters',{},'POST',value).then(rows=>rows[0]);}
   // One PostgREST array insert is one database transaction: all rows or none.
   createJobs(values){return this.query('generation_jobs',{},'POST',values);}
   jobsForCsvBatch(id){return this.query('generation_jobs',{csv_batch_id:`eq.${id}`,select:'id',order:'id.asc'});}
