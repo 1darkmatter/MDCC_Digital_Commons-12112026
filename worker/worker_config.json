@@ -19,5 +19,7 @@
     "prompt_node":  "734",
     "prompt_input":  "value",
     "worker_token":  "d63bc3d09ea4edfe87a4a88cbaaa3224c9987177858a6775a5764516e3f0eee0",
-    "comfy_url":  "http://127.0.0.1:8000/"
+    "comfy_url":  "http://127.0.0.1:8000/",
+    "motion_video_node":  "735",
+    "motion_video_input":  "video"
 }
