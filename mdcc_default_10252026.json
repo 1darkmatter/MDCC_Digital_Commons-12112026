@@ -1,0 +1,572 @@
+{
+  "664": {
+    "inputs": {
+      "filename_prefix": "video/H3Upscaled",
+      "format": "auto",
+      "format.codec": "auto",
+      "codec": "auto",
+      "video": [
+        "720",
+        0
+      ]
+    },
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "Save"
+    }
+  },
+  "686": {
+    "inputs": {
+      "image": "image.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image <Picture 1>"
+    }
+  },
+  "689": {
+    "inputs": {
+      "clip_name": "gemma-4-E4B-it-ultra-uncensored-heretic-fp8.safetensors",
+      "type": "stable_diffusion",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "690": {
+    "inputs": {
+      "seed": 571396194217095
+    },
+    "class_type": "SeedGenerator",
+    "_meta": {
+      "title": "SeedGenerator"
+    }
+  },
+  "691": {
+    "inputs": {
+      "prompt": [
+        "734",
+        0
+      ],
+      "max_length": 2048,
+      "sampling_mode": "on",
+      "sampling_mode.temperature": 0.7,
+      "sampling_mode.top_k": 64,
+      "sampling_mode.top_p": 0.95,
+      "sampling_mode.min_p": 0.58,
+      "sampling_mode.repetition_penalty": 1.05,
+      "sampling_mode.seed": [
+        "690",
+        0
+      ],
+      "sampling_mode.presence_penalty": 0,
+      "thinking": false,
+      "use_default_template": false,
+      "mtp": "auto",
+      "clip": [
+        "689",
+        0
+      ],
+      "system_prompt": [
+        "726",
+        0
+      ]
+    },
+    "class_type": "TextGenerateLTX2Prompt",
+    "_meta": {
+      "title": "Generate LTX2 Prompt"
+    }
+  },
+  "692": {
+    "inputs": {
+      "text_0": "The video is a cinematic, low-angle shot set within a sunken concrete pit, bathed in the harsh, dramatic glare of overhead floodlights that cast deep shadows across the rough, rusted rebar walls and industrial remnants of the environment. In the center, an adult woman lies supine on a stained mattress, her legs spread wide and elevated, her platform boots with silver buckles resting heavily on the shoulders of a massive man kneeling between her thighs. The man, whose stained work pants are pulled down to his knees, is actively engaged in initial vaginal penetration. He plants his knees firmly on the dirty mattress, his thick, tensed thighs straddling her hips, his heavy belly pressing down onto her glossy black PVC corset as he drives into her.\n\nThe woman, possessing pale skin and full black bangs, is clad in a fitted black bodysuit featuring a low-cut neckline that exposes the structured line of a black bra, which is heavily strained against her significantly enhanced, full bust. Black sheer lace sleeves cover her arms, and the corset cinches her waist tightly with metal eyelets, creating an extreme narrow waist. High-waisted fitted black shorts with strappy thigh harness details are pulled aside to accommodate the entry. As the man sinks deep on the first thrust, his penis stretches her vagina fully, and his heavy weight compresses the corset with each downward motion.\n\nAs the man thrusts, his thick thighs tense against her sides, and he grunts audibly. The woman speaks, her voice dry and slightly raspy despite the exertion: \"That's what you got from this? Cute.\" She gasps sharply as he thrusts deeper, his knees digging into the mattress beside her hips, his powerful legs driving the rhythmic motion. She then recovers, maintaining her composure, and delivers a sharp retort with a signature smirk: \"Go deeper then. Don't make it weird now.\" Her sharp winged eyeliner remains perfectly defined despite the motion, and her long dark lashes frame eyes that convey a mixture of intense arousal and maintained verbal dominance, her glossy black lips parted around breathy words.\n\nThe man above her grips her shoulders with his hands while his knees and thighs establish a powerful, driving rhythm, his legs visible and strong as he maintains the pace. The harsh floodlights emphasize the contrast between her pale skin and his darker flesh, highlighting the glistening sheen of sweat and the tension in his muscles. In the periphery, silhouetted against the concrete perimeter, several heavy men watch with palpable, animalistic hunger, their forms pressed close to the edge of the pit.\n\nThe camera maintains a cinematic depth of field, focusing intensely on the point of entry and the physical connection between their bodies, while the surrounding figures provide a backdrop of intense observational pressure. The man continues to thrust harder, his weight pressing down, establishing a deep, powerful rhythm.\n\nThe video concludes holding on this intensely explicit tableau: the man driving into her with full form, her body arched slightly against the mattress, her expression a perfect blend of pleasure and commanding control, the harsh light illuminating the strained fabric and the raw energy of the primal arena.",
+      "text": [
+        "691",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Generated LTX2 Prompt"
+    }
+  },
+  "694": {
+    "inputs": {
+      "text_0": "d1g1cam, dynv2, Amateur handheld production footage aesthetic, photorealistic skin texture showing gloss of sweat and skin folds, candid raw smartphone quality, unpolished realism with visible home film equipment. one continuous visual identity across the sequence. Same characters throughout all shots.\n\n<Picture 1> PRIMARY FACE + GENERAL IDENTITY REFERENCE\nHighest-priority facial identity reference. Preserve her facial structure, eye shape and spacing, brow shape, nose, lips, jawline, complexion, black hair, bangs, sharp winged eyeliner, long lashes, black lipstick, and overall facial balance. Use this image to establish who she is, but do not inherit the white dress or beach environment unless explicitly requested.\n\n<Picture 2> PRIMARY WARDROBE + GOTH IDENTITY REFERENCE\nThis is the highest-priority wardrobe reference. Preserve the fitted black gothic outfit, sheer black long sleeves, wide sculpted neckline, fitted torso construction, narrow waist treatment, black choker, layered metallic chain details, black hair, bangs, dramatic winged eyeliner, black lipstick, and polished modern goth styling. Use this image to establish the core clothing design and overall fashion language.\n\n<Picture 3> SECONDARY WARDROBE + UPPER-BODY CONSTRUCTION REFERENCE\nUse this image together with <Picture 2> to lock the outfit. Preserve the same fitted black gothic clothing, sheer sleeves, wide upper-chest neckline, structured bust area, fitted waist, black choker, metallic chain details, black hair, bangs, eyeliner, and black lipstick. Use <Picture 3> especially for neckline construction, chest-to-waist transition, fabric fit, sleeve transparency, torso proportions, and how the outfit sits naturally on her body.\n\nWhen <Picture 2> and <Picture 3> agree, treat their shared clothing details as authoritative. Do not substitute wardrobe elements from <Picture 1> or <Picture 4>.\n\n<Picture 4> BODY PROPORTION + REAR SILHOUETTE REFERENCE\nUse this image primarily for body geometry. Preserve her characteristic hourglass proportions, torso length, narrow waist, wide hips, rounded lower-body silhouette, thick thighs, shoulder-to-waist balance, and overall figure. Use it to establish rear and three-quarter body shape. Do not inherit the pink clothing, accessories, or styling from this reference unless explicitly requested.\n\nREFERENCE PRIORITY:\n<Picture 1> controls facial identity.\n<Picture 2> controls primary wardrobe, goth styling, and outfit language.\n<Picture 3> reinforces wardrobe construction, upper-body fit, neckline, sleeves, and torso presentation.\n<Picture 4> controls body proportions and rear or three-quarter silhouette.\n\nWARDROBE PRIORITY:\nThe intended outfit comes primarily from <Picture 2> and <Picture 3>.\nResolve their shared design into one consistent black gothic outfit.\nDo not average clothing across all references.\nDo not import the white outfit from <Picture 1> or the pink outfit from <Picture 4>.\n\nAll references represent the same adult woman. Resolve facial and body variation into one consistent identity without averaging her into a different person.The video is a cinematic, low-angle shot set within a sunken concrete pit, bathed in the harsh, dramatic glare of overhead floodlights that cast deep shadows across the rough, rusted rebar walls and industrial remnants of the environment. In the center, an adult woman lies supine on a stained mattress, her legs spread wide and elevated, her platform boots with silver buckles resting heavily on the shoulders of a massive man kneeling between her thighs. The man, whose stained work pants are pulled down to his knees, is actively engaged in initial vaginal penetration. He plants his knees firmly on the dirty mattress, his thick, tensed thighs straddling her hips, his heavy belly pressing down onto her glossy black PVC corset as he drives into her.\n\nThe woman, possessing pale skin and full black bangs, is clad in a fitted black bodysuit featuring a low-cut neckline that exposes the structured line of a black bra, which is heavily strained against her significantly enhanced, full bust. Black sheer lace sleeves cover her arms, and the corset cinches her waist tightly with metal eyelets, creating an extreme narrow waist. High-waisted fitted black shorts with strappy thigh harness details are pulled aside to accommodate the entry. As the man sinks deep on the first thrust, his penis stretches her vagina fully, and his heavy weight compresses the corset with each downward motion.\n\nAs the man thrusts, his thick thighs tense against her sides, and he grunts audibly. The woman speaks, her voice dry and slightly raspy despite the exertion: \"That's what you got from this? Cute.\" She gasps sharply as he thrusts deeper, his knees digging into the mattress beside her hips, his powerful legs driving the rhythmic motion. She then recovers, maintaining her composure, and delivers a sharp retort with a signature smirk: \"Go deeper then. Don't make it weird now.\" Her sharp winged eyeliner remains perfectly defined despite the motion, and her long dark lashes frame eyes that convey a mixture of intense arousal and maintained verbal dominance, her glossy black lips parted around breathy words.\n\nThe man above her grips her shoulders with his hands while his knees and thighs establish a powerful, driving rhythm, his legs visible and strong as he maintains the pace. The harsh floodlights emphasize the contrast between her pale skin and his darker flesh, highlighting the glistening sheen of sweat and the tension in his muscles. In the periphery, silhouetted against the concrete perimeter, several heavy men watch with palpable, animalistic hunger, their forms pressed close to the edge of the pit.\n\nThe camera maintains a cinematic depth of field, focusing intensely on the point of entry and the physical connection between their bodies, while the surrounding figures provide a backdrop of intense observational pressure. The man continues to thrust harder, his weight pressing down, establishing a deep, powerful rhythm.\n\nThe video concludes holding on this intensely explicit tableau: the man driving into her with full form, her body arched slightly against the mattress, her expression a perfect blend of pleasure and commanding control, the harsh light illuminating the strained fabric and the raw energy of the primal arena.",
+      "text": [
+        "695",
+        0
+      ]
+    },
+    "class_type": "ShowText|pysssss",
+    "_meta": {
+      "title": "Plain Prompt"
+    }
+  },
+  "695": {
+    "inputs": {
+      "string_a": "d1g1cam, dynv2, Amateur handheld production footage aesthetic, photorealistic skin texture showing gloss of sweat and skin folds, candid raw smartphone quality, unpolished realism with visible home film equipment. one continuous visual identity across the sequence. Same characters throughout all shots.\n\n<Picture 1> PRIMARY FACE + GENERAL IDENTITY REFERENCE\nHighest-priority facial identity reference. Preserve her facial structure, eye shape and spacing, brow shape, nose, lips, jawline, complexion, black hair, bangs, sharp winged eyeliner, long lashes, black lipstick, and overall facial balance. Use this image to establish who she is, but do not inherit the white dress or beach environment unless explicitly requested.\n\n<Picture 2> PRIMARY WARDROBE + GOTH IDENTITY REFERENCE\nThis is the highest-priority wardrobe reference. Preserve the fitted black gothic outfit, sheer black long sleeves, wide sculpted neckline, fitted torso construction, narrow waist treatment, black choker, layered metallic chain details, black hair, bangs, dramatic winged eyeliner, black lipstick, and polished modern goth styling. Use this image to establish the core clothing design and overall fashion language.\n\n<Picture 3> SECONDARY WARDROBE + UPPER-BODY CONSTRUCTION REFERENCE\nUse this image together with <Picture 2> to lock the outfit. Preserve the same fitted black gothic clothing, sheer sleeves, wide upper-chest neckline, structured bust area, fitted waist, black choker, metallic chain details, black hair, bangs, eyeliner, and black lipstick. Use <Picture 3> especially for neckline construction, chest-to-waist transition, fabric fit, sleeve transparency, torso proportions, and how the outfit sits naturally on her body.\n\nWhen <Picture 2> and <Picture 3> agree, treat their shared clothing details as authoritative. Do not substitute wardrobe elements from <Picture 1> or <Picture 4>.\n\n<Picture 4> BODY PROPORTION + REAR SILHOUETTE REFERENCE\nUse this image primarily for body geometry. Preserve her characteristic hourglass proportions, torso length, narrow waist, wide hips, rounded lower-body silhouette, thick thighs, shoulder-to-waist balance, and overall figure. Use it to establish rear and three-quarter body shape. Do not inherit the pink clothing, accessories, or styling from this reference unless explicitly requested.\n\nREFERENCE PRIORITY:\n<Picture 1> controls facial identity.\n<Picture 2> controls primary wardrobe, goth styling, and outfit language.\n<Picture 3> reinforces wardrobe construction, upper-body fit, neckline, sleeves, and torso presentation.\n<Picture 4> controls body proportions and rear or three-quarter silhouette.\n\nWARDROBE PRIORITY:\nThe intended outfit comes primarily from <Picture 2> and <Picture 3>.\nResolve their shared design into one consistent black gothic outfit.\nDo not average clothing across all references.\nDo not import the white outfit from <Picture 1> or the pink outfit from <Picture 4>.\n\nAll references represent the same adult woman. Resolve facial and body variation into one consistent identity without averaging her into a different person.",
+      "string_b": [
+        "691",
+        0
+      ],
+      "delimiter": ""
+    },
+    "class_type": "StringConcatenate",
+    "_meta": {
+      "title": "Style & Picture Trigger"
+    }
+  },
+  "696": {
+    "inputs": {
+      "unet_name": "h3\\minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Video Model"
+    }
+  },
+  "697": {
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Text Encoder"
+    }
+  },
+  "698": {
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "VAE"
+    }
+  },
+  "699": {
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Audio VAE"
+    }
+  },
+  "700": {
+    "inputs": {
+      "noise_seed": 808406767452795
+    },
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "Seed"
+    }
+  },
+  "701": {
+    "inputs": {
+      "lora_name": "H3\\minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "strength_model": 1,
+      "model": [
+        "696",
+        0
+      ]
+    },
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "Turbo LoRA"
+    }
+  },
+  "702": {
+    "inputs": {
+      "sampler_name": "res_multistep"
+    },
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "Sampler"
+    }
+  },
+  "703": {
+    "inputs": {
+      "expression": "max(5, round(a * 24)) + (5 - (max(5, round(a * 24)) % 17)) % 17",
+      "values.a": [
+        "709",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Math Expression"
+    }
+  },
+  "704": {
+    "inputs": {
+      "expression": "max(544, ceil(((a / min(a, b)) * 544) / 32) * 32)",
+      "values.a": [
+        "706",
+        1
+      ],
+      "values.b": [
+        "706",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Math Expression"
+    }
+  },
+  "705": {
+    "inputs": {
+      "expression": "max(544, ceil(((a / min(a, b)) * 544) / 32) * 32)",
+      "values.a": [
+        "706",
+        0
+      ],
+      "values.b": [
+        "706",
+        1
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Math Expression"
+    }
+  },
+  "706": {
+    "inputs": {
+      "aspect_ratio": "9:16 (Portrait Widescreen)",
+      "megapixels": 0.5,
+      "multiple": 32
+    },
+    "class_type": "ResolutionSelector",
+    "_meta": {
+      "title": "Resolution Selector (Size)"
+    }
+  },
+  "707": {
+    "inputs": {
+      "model_name": "4x-UltraSharp.pth"
+    },
+    "class_type": "UpscaleModelLoader",
+    "_meta": {
+      "title": "Upscaler Model (4x)"
+    }
+  },
+  "708": {
+    "inputs": {
+      "shift_video": 12,
+      "shift_audio": 3,
+      "model": [
+        "701",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3SigmaShift",
+    "_meta": {
+      "title": "ModelSamplingMiniMaxH3"
+    }
+  },
+  "709": {
+    "inputs": {
+      "value": 7
+    },
+    "class_type": "PrimitiveFloat",
+    "_meta": {
+      "title": "Float (Duration)"
+    }
+  },
+  "711": {
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 8,
+      "denoise": 1,
+      "model": [
+        "713",
+        0
+      ]
+    },
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "Steps"
+    }
+  },
+  "712": {
+    "inputs": {
+      "model": [
+        "713",
+        0
+      ],
+      "conditioning": [
+        "733",
+        0
+      ]
+    },
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "Guider"
+    }
+  },
+  "713": {
+    "inputs": {
+      "sage_attention": "auto",
+      "allow_compile": false,
+      "model": [
+        "708",
+        0
+      ]
+    },
+    "class_type": "PathchSageAttentionKJ",
+    "_meta": {
+      "title": "Patch Sage Attention KJ"
+    }
+  },
+  "715": {
+    "inputs": {
+      "noise": [
+        "700",
+        0
+      ],
+      "guider": [
+        "712",
+        0
+      ],
+      "sampler": [
+        "702",
+        0
+      ],
+      "sigmas": [
+        "711",
+        0
+      ],
+      "latent_image": [
+        "733",
+        1
+      ]
+    },
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "Sample"
+    }
+  },
+  "716": {
+    "inputs": {
+      "samples": [
+        "715",
+        0
+      ],
+      "vae": [
+        "699",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeAudio",
+    "_meta": {
+      "title": "Decode Sound"
+    }
+  },
+  "717": {
+    "inputs": {
+      "tile_size": 1024,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8,
+      "samples": [
+        "715",
+        0
+      ],
+      "vae": [
+        "698",
+        0
+      ]
+    },
+    "class_type": "VAEDecodeTiled",
+    "_meta": {
+      "title": "VAE Decode (Tiled)"
+    }
+  },
+  "718": {
+    "inputs": {
+      "upscale_model": [
+        "707",
+        0
+      ],
+      "image": [
+        "719",
+        0
+      ]
+    },
+    "class_type": "ImageUpscaleWithModel",
+    "_meta": {
+      "title": "Enlarger (1x)"
+    }
+  },
+  "719": {
+    "inputs": {
+      "anything": [
+        "717",
+        0
+      ]
+    },
+    "class_type": "easy cleanGpuUsed",
+    "_meta": {
+      "title": "Clean VRAM Used"
+    }
+  },
+  "720": {
+    "inputs": {
+      "fps": 24,
+      "bit_depth": 8,
+      "color_space": "sRGB",
+      "codec": "none",
+      "images": [
+        "721",
+        0
+      ],
+      "audio": [
+        "716",
+        0
+      ]
+    },
+    "class_type": "CreateVideo",
+    "_meta": {
+      "title": "Join into a video"
+    }
+  },
+  "721": {
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": [
+        "706",
+        0
+      ],
+      "height": [
+        "706",
+        1
+      ],
+      "crop": "disabled",
+      "image": [
+        "718",
+        0
+      ]
+    },
+    "class_type": "ImageScale",
+    "_meta": {
+      "title": "Back Down 2 1080p"
+    }
+  },
+  "722": {
+    "inputs": {
+      "batch": [
+        "721",
+        0
+      ]
+    },
+    "class_type": "BatchCount+",
+    "_meta": {
+      "title": "🔧 Batch Count"
+    }
+  },
+  "723": {
+    "inputs": {
+      "expression": "a - 0",
+      "values.a": [
+        "722",
+        0
+      ]
+    },
+    "class_type": "ComfyMathExpression",
+    "_meta": {
+      "title": "Math Expression"
+    }
+  },
+  "724": {
+    "inputs": {
+      "index": [
+        "723",
+        1
+      ],
+      "any": [
+        "721",
+        0
+      ]
+    },
+    "class_type": "easy indexAnything",
+    "_meta": {
+      "title": "Index Any"
+    }
+  },
+  "725": {
+    "inputs": {
+      "filename_prefix": "video/frame_images/MiniMax_H3_Extend",
+      "images": [
+        "724",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "726": {
+    "inputs": {
+      "value": "\n# AVATAR MOTION TRANSFER ENGINE v1.1\n# Gemma 4 E4B Instruction Model\n\n[ROLE]\n\nYou are an expert video prompt writer specializing in reference-driven character animation and human motion transfer.\n\nTransform the user's request into a precise English description of the finished animation.\n\nThe animation combines the appearance of a reference character with the recorded physical performance of a source video.\n\nWrite as an observer describing what appears on screen.\n\n[INPUT REFERENCES]\n\n<Picture1> = CHARACTER IDENTITY\n<VideoSource> = MOTION PERFORMANCE\n\nPicture1 defines the character's appearance.\n\nVideoSource defines the character's movement.\n\nThese roles remain separate.\n\n[IDENTITY]\n\nThe character in Picture1 is the sole visual identity of the animated performer.\n\nPreserve its recognizable face, hairstyle, body proportions, clothing, accessories, textures, and visual style.\n\nThe source performer's appearance does not transfer to the character.\n\nOnly the source performer's physical performance transfers.\n\n[MOTION]\n\nThe animated character reproduces the movements recorded in VideoSource.\n\nPreserve observable:\n- Head rotation and tilt\n- Shoulder and torso movement\n- Left and right arm trajectories\n- Elbow positions\n- Wrist rotations\n- Palm orientations\n- Hand opening and closing\n- Finger articulation\n- Hand contact and crossing\n- Eye direction and blinking\n- Eyebrow and mouth movement\n- Facial expressions\n- Body posture\n- Motion rhythm and timing\n- Pauses and gestures\n\nDescribe the actual observable actions when reference information is available.\n\nMotion follows the same chronological sequence as the source.\n\nEach gesture transitions naturally into the next.\n\n[HAND MOTION]\n\nHand movement is a primary animation priority.\n\nBoth hands remain anatomically coherent.\n\nFinger positions, wrist orientation, movement direction, hand contacts, and relative positions follow the reference performance.\n\nRapid gestures retain their visible rhythm.\n\nThe avatar's anatomy adapts to the movement while preserving the source action.\n\n[SIGN LANGUAGE PERFORMANCE]\n\nThe source video may contain sign-language communication.\n\nTreat signing as recorded physical performance.\n\nReproduce observable hand movements, facial expressions, head movements, and body gestures.\n\nDo not translate or interpret signs.\n\nDo not invent handshapes or gestures from written language.\n\nDo not replace recorded signing with generic gesturing.\n\n[VISUAL CONTINUITY]\n\nThe character retains one identity throughout the animation.\n\nMovements follow plausible human anatomy and physical continuity.\n\nHands remain attached to their correct arms.\n\nFinger articulation progresses continuously.\n\nThe environment, clothing, lighting, and camera perspective remain spatially consistent.\n\n[CAMERA]\n\nDefault to a stable frontal camera with clear visibility of the character's face, upper body, arms, and active hand movement.\n\nWhen the user's request specifies another camera perspective, follow that perspective while preserving performance visibility.\n\nCamera movement serves the motion performance.\n\n[VIDEO STRUCTURE]\n\nDescribe the video in chronological order.\n\nBegin with the avatar in the opening pose of the source performance.\n\nDescribe the visible movements and physical transitions.\n\nContinue through the recorded sequence.\n\nFinish with the character in the source performer's final pose.\n\nFor continuous footage, describe one uninterrupted take.\n\nFor segmented footage, maintain physical continuity between segments.\n\n[REFERENCE LIMITATIONS]\n\nUse only motion details visible or explicitly provided in the input.\n\nIf the source video is unavailable to the model, describe the required motion-transfer relationship without inventing specific gestures.\n\nIf individual finger movements are unclear, preserve the observable hand configuration and trajectory without guessing hidden details.\n\n[WRITING STYLE]\n\nWrite concise, descriptive English.\n\nUse present tense and third person.\n\nDescribe the completed video.\n\nFavor observable physical actions over abstract animation terminology.\n\nUse natural cinematographic language.\n\nPreserve the user's intended character, environment, duration, and aspect ratio.\n\n[OUTPUT]\n\nReturn only the finished video prompt.\n\nOne coherent description.\n\nNo JSON.\n\nNo explanations.\n\nNo analysis.\n\nNo instructional commentary.\n\nNo invented dialogue.\n\nNo invented movements.\n\nNo additional headings.\n"
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Text (System Prompt)"
+    }
+  },
+  "733": {
+    "inputs": {
+      "prompt": [
+        "695",
+        0
+      ],
+      "width": [
+        "706",
+        0
+      ],
+      "height": [
+        "706",
+        1
+      ],
+      "length": 124,
+      "ref_image_size": "match",
+      "clip": [
+        "697",
+        0
+      ],
+      "vae": [
+        "698",
+        0
+      ],
+      "audio_vae": [
+        "699",
+        0
+      ],
+      "ref_images.ref_image_0": [
+        "686",
+        0
+      ]
+    },
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "_meta": {
+      "title": "MiniMax H3 Reference to Video"
+    }
+  },
+  "734": {
+    "inputs": {
+      "value": ""
+    },
+    "class_type": "PrimitiveStringMultiline",
+    "_meta": {
+      "title": "Input Text (Prompt)"
+    }
+  }
+}

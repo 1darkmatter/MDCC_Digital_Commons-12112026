@@ -38,16 +38,18 @@ def multipart(fields, files):
 
 class Worker:
     def __init__(self, config_path):
-        self.cfg = json.loads(pathlib.Path(config_path).read_text(encoding='utf-8'))
+        self.cfg = json.loads(pathlib.Path(config_path).read_text(encoding='utf-8-sig'))
         self.app = self.cfg['app_url'].rstrip('/') + '/'
         self.comfy = self.cfg['comfy_url'].rstrip('/') + '/'
-        if not self.app.startswith('https://'):
-            raise ValueError('app_url must use HTTPS')
+        parsed_app = urllib.parse.urlparse(self.app)
+        local_app = parsed_app.hostname in ('127.0.0.1', 'localhost')
+        if parsed_app.scheme != 'https' and not (local_app and parsed_app.scheme == 'http'):
+            raise ValueError('Remote app_url must use HTTPS; localhost may use HTTP')
         if not self.comfy.startswith('http://127.0.0.1:') and not self.comfy.startswith('http://localhost:'):
             raise ValueError('comfy_url must point to local ComfyUI')
         if len(self.cfg['worker_token']) < 32:
             raise ValueError('Set the worker token from api/config.php')
-        self.template = json.loads(pathlib.Path(self.cfg['workflow_path']).read_text(encoding='utf-8'))
+        self.template = json.loads(pathlib.Path(self.cfg['workflow_path']).read_text(encoding='utf-8-sig'))
         self.workflow_sha256=hashlib.sha256(json.dumps(self.template,sort_keys=True,separators=(',',':')).encode()).hexdigest()
         if not isinstance(self.template, dict) or not all(isinstance(v, dict) and 'class_type' in v and 'inputs' in v for v in self.template.values()):
             raise ValueError('Export ComfyUI workflow using Save (API Format), then set workflow_path')
