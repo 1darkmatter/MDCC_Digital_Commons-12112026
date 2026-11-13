@@ -7,6 +7,7 @@ const {Readable}=require('node:stream');
 const {Repository}=require('./repository');
 const {handleCsvApi}=require('./csv-api');
 const {handleCharactersApi}=require('./characters-api');
+const {handleKlingApi}=require('./kling-api');
 
 const PUBLIC=path.join(__dirname,'public');
 const STATIC=new Map([['/','index.html'],['/index.html','index.html'],['/sw.js','sw.js'],['/manifest.webmanifest','manifest.webmanifest'],...['app.js','csv.js','app.css','mdcc-logomark.jpg','icon-192.png','icon-512.png'].map(n=>['/assets/'+n,'assets/'+n])]);
@@ -63,6 +64,7 @@ async function handleApi(req,res,url,repo,env){
   const action=url.searchParams.get('action')||'bootstrap';
   if(['next','reference','complete','failed'].includes(action))requireWorker(req,env);
   const token=['next','reference','complete','failed'].includes(action)?'':csrf(req,res,env);
+  if(action.startsWith('kling-'))return handleKlingApi({req,res,url,repo,env,helpers:{bad,requireAdmin,checkCsrf,post,body,form,json,imageType,validText,intId}});
   if(action.startsWith('csv-'))return handleCsvApi({req,res,url,repo,env,helpers:{bad,requireAdmin,checkCsrf,post,body,form,json,imageType}});
   if(['characters','character-create','character-image'].includes(action))return handleCharactersApi({req,res,url,repo,env,helpers:{bad,requireAdmin,checkCsrf,post,form,json,imageType,validText}});
   switch(action){
@@ -83,6 +85,13 @@ async function handleApi(req,res,url,repo,env){
     }
     case 'delete':{post(req);requireAdmin(req,env);const b=await body(req);checkCsrf(req,b,env);await repo.deleteItem(intId(b.id));return json(res,{ok:true});}
     case 'jobs':{requireAdmin(req,env);return json(res,{ok:true,jobs:await repo.jobs()});}
+    case 'saved-videos':{
+      requireAdmin(req,env);if(req.method!=='GET')bad(405,'GET required.');
+      const offset=Number(url.searchParams.get('offset')||0);
+      if(!Number.isSafeInteger(offset)||offset<0)bad(400,'Invalid page offset.');
+      const rows=await repo.savedVideos(offset);
+      return json(res,{ok:true,videos:rows.slice(0,20).map(row=>({...row,playback_url:`api?action=video&id=${row.id}`})),has_more:rows.length>20,offset});
+    }
     case 'job':{
       post(req);requireAdmin(req,env);const f=await form(req);checkCsrf(req,{csrf:f.get('csrf')},env);
       const title=validText(f.get('title'),120,'Title'),prompt=validText(f.get('prompt'),4000,'Prompt');

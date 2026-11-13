@@ -1,5 +1,7 @@
 # MDCC Digital Commons: GoDaddy Node.js Hosting edition
 
+**Kling motion and Saved videos:** Admin now includes individual Kling Motion Control requests, explicit result collection into private storage, and a paginated video review library. Existing installations must run `migrations/003_kling_tasks.sql` before using Kling. See [setup and live verification](docs/KLING_AND_SAVED_VIDEOS.md).
+
 CSV administration is available in the existing protected Admin dashboard. See [CSV-UPGRADE.md](CSV-UPGRADE.md) for the required database migration, CSV workflow, verification results, and execution limits.
 
 **Character Library:** after signing in, select **Character Library** in the sidebar or Admin dashboard. Upload an approved image, give it a name and optional notes, then use it in a selected CSV row. Existing installations must also run `migrations/002_character_library.sql`; new installations use the complete `schema.sql`. See [CHARACTER-LIBRARY.md](CHARACTER-LIBRARY.md).
@@ -12,7 +14,7 @@ This is a **separate package** from the earlier cPanel/PHP build. Upload this ZI
 - Supabase: durable PostgreSQL tables and a **private** Storage bucket. Data and media survive application redeployments.
 - Local Windows computer: Python worker polls the HTTPS queue and runs your own ComfyUI REF2V graph on `127.0.0.1:8188`. The GPU port remains private.
 
-This app has no npm dependencies and no build output. GoDaddy's build script validates the source layout. It needs Node.js 20+ for native `fetch`, `Request.formData()` and Web Streams. No `node_modules`, `.env` or API keys are packaged.
+GoDaddy's build script validates the source layout; there is no compiled build output. The app needs Node.js 20+ for native `fetch`, `Request.formData()` and Web Streams. Keep `.env` and API keys out of deployment archives and Git; configure secrets through the hosting environment.
 
 ## 1. Prepare Supabase
 
