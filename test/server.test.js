@@ -19,6 +19,20 @@ class MemoryRepo{
   async get(key){const v=this.files.get(key);if(!v)throw Error('missing file');return new Response(v.bytes,{headers:{'content-type':v.type,'content-length':v.bytes.length}});}
   async remove(paths){paths.forEach(p=>this.files.delete(p));}
 }
+test('database outage still provides a valid login session token',async()=>{
+  const repo=new MemoryRepo();repo.items=async()=>{throw Error('Simulated database connection timeout');};
+  const server=createServer(env,repo);await new Promise(r=>server.listen(0,'127.0.0.1',r));
+  const base=`http://127.0.0.1:${server.address().port}/api?action=`;
+  try{
+    const bootstrap=await fetch(base+'bootstrap');assert.equal(bootstrap.status,200);
+    const b=await bootstrap.json();assert.equal(b.storage_available,false);assert.ok(b.csrf);
+    const cookie=bootstrap.headers.get('set-cookie').split(';')[0];
+    const login=await fetch(base+'login',{method:'POST',headers:{Cookie:cookie,'Content-Type':'application/json'},body:JSON.stringify({email:env.ADMIN_EMAIL,password,csrf:b.csrf})});
+    assert.equal(login.status,200);
+    const badToken=await fetch(base+'login',{method:'POST',headers:{Cookie:cookie,'Content-Type':'application/json'},body:JSON.stringify({email:env.ADMIN_EMAIL,password,csrf:'invalid'})});
+    assert.equal(badToken.status,403);
+  }finally{await new Promise(r=>server.close(r));}
+});
 test('admin, private references, worker queue, review and publication',async()=>{
   const repo=new MemoryRepo();let server=createServer(env,repo);
   await new Promise(r=>server.listen(0,'127.0.0.1',r));

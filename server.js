@@ -68,7 +68,12 @@ async function handleApi(req,res,url,repo,env){
   if(action.startsWith('csv-'))return handleCsvApi({req,res,url,repo,env,helpers:{bad,requireAdmin,checkCsrf,post,body,form,json,imageType}});
   if(['characters','character-create','character-image'].includes(action))return handleCharactersApi({req,res,url,repo,env,helpers:{bad,requireAdmin,checkCsrf,post,form,json,imageType,validText}});
   switch(action){
-    case 'bootstrap':return json(res,{ok:true,items:await repo.items(),auth:auth(req,env),csrf:token});
+    case 'bootstrap':{
+      // A storage outage must not prevent the browser receiving its session token.
+      let items=[],storageAvailable=true;
+      try{items=await repo.items();}catch(error){storageAvailable=false;console.error('MDCC bootstrap storage unavailable:',error);}
+      return json(res,{ok:true,items,auth:auth(req,env),csrf:token,storage_available:storageAvailable});
+    }
     case 'login':{
       post(req);const b=await body(req);checkCsrf(req,b,env);loginLimit(req);
       const correct=same((b.email||'').toLowerCase(),env.ADMIN_EMAIL.toLowerCase())&&passwordMatches(b.password,env.ADMIN_PASSWORD_HASH);
