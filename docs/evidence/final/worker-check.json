@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-09",
+  "workflow_mapping": "PASS",
+  "method": "Worker constructor/configuration validation only",
+  "comfyui_endpoint": "unreachable",
+  "jobs_claimed": 0,
+  "generation_executed": false
+}

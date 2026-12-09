@@ -1,23 +1,41 @@
-# Kling motion and saved videos
+# Kling 4.0 Flash and saved videos
 
-Apply `migrations/003_kling_tasks.sql` to the existing Supabase project after migrations 001 and 002, then deploy this version. Fresh installations can use `schema.sql` instead. The migration adds two nullable provider identifiers and an index; it does not delete existing content. Keep the `mdcc-media` bucket private. Its upload limit must accommodate the reference video (up to 100 MB) and output (up to 200 MB).
+Final scope: December 9, 2026. See [technical handoff](FINAL_TECHNICAL_HANDOFF.md) for the verification matrix and installation instructions.
 
-Set `KLING_API_KEY` and `KLING_API_BASE=https://api-singapore.klingai.com` in the server environment. The key stays on the server. A `.env` file is loaded only when starting Node with `node --env-file=.env server.js`; `npm start` uses environment variables supplied by hosting. Do not commit `.env`.
+## Current status
 
-In Admin, open **Kling motion**. Supply an approved JPEG/PNG character image, a continuous MP4 motion reference, title and prompt. Select the reference's length and aspect, then confirm media rights and the paid API submission. This implementation uses Motion Control 2.6, 720p, video orientation, original audio off. MDCC accepts 5, 10 or 15 second references; Kling validates the actual media and may return a shorter output. UI selections describe the reference; they do not trim or resize it.
+**BLOCKED — PROVIDER RESOURCE AVAILABILITY.** The earlier authorized five-second API attempt was rejected with HTTP 429/code 1102. The owner accepts the limitation. No new paid generation, subscription purchase or credential rotation is needed for capstone closeout.
 
-After generation, click **Check status & save**. This queries the persisted external task identifier, downloads the completed MP4 and saves it in private Supabase storage before changing the job to `review`. Open **Saved videos** to play, approve or reject it. The library pages independently of the most recent 100 queue entries. Published videos use the existing public playback route; unapproved/rejected videos require an admin session.
+The existing project has both provider identification columns. Migration 003 is owner-reported applied; do not rerun it unnecessarily. No migration was executed during this final cycle. Catalog-level RLS/index/grant checks and backups were not independently reverified.
 
-Collection is an explicit admin action, not a background worker. Reopen the Kling screen to collect after leaving or restarting MDCC. Collect within Kling's 30-day result retention. Provider download URLs are not stored as permanent playback URLs. Signed input links last one hour. Only documented provider media hosts are accepted; an unrecognized output host leaves the job available for collection retry and requires code review before extending the allowlist.
+## Workflow
 
-The app records a unique external identifier before submitting. Repeated submissions of the same request ID return the existing job. If the provider response is lost, **Check status & save** recovers by that identifier without sending another paid POST. A server crash before submission can leave a running record with no provider task; inspect the provider console before creating a fresh request. Failed and interrupted uploads also remain visible for investigation. This version does not retry failed paid submissions automatically.
+Admin → Create ASL video uses the existing title, prompt, character image, motion reference, output length and aspect selections. Consent is required before any paid submission. The server calls `/omni-video/kling-4.0-flash` with `refer_image` (`image1`) and `feature_video` (`video1`). It adds a reference-role sentence to the supplied prompt: use `@image1` for character identity and `@video1` for signing motion/timing. No character theme is added.
 
-CSV bulk submission remains limited to the local H3 worker. Kling rows can be saved as drafts, but use the individual Kling form for paid generation. No character defaults or extra prompt text are added.
+Output is 720p, 5/10/15 seconds as selected, with original reference audio. This form's upload limits remain 8 MB JPEG/PNG and 100 MB MP4. Flash's documented reference-video limits are 3–20 seconds, 24–60 fps, each side 700–4553 pixels and at most 8,294,400 pixels. The app does not resize, trim or linguistically validate media automatically. For the prior authorized test only, a local copy of the small reference was resized before upload; that did not become a new deployed runtime dependency.
 
-## Verification
+Set `KLING_API_KEY` and optionally `KLING_API_BASE=https://api-singapore.klingai.com` on the server. Never expose them in the browser. `start-mdcc-local.cmd` loads ignored `.env` and optional `.env.local`; hosted `npm start` expects host-provided environment variables.
 
-Run `npm test` and `npm run build`. Tests cover provider request format, admin/CSRF protection, duplicate submissions, recovery after a lost provider response, durable output ingestion, private playback and reopening a fresh server against retained repository state. These use simulated storage/provider responses, not paid generations.
+A job and unique external ID are saved before the paid POST. Reusing the same request ID returns its existing job. Explicit provider rejections become failed jobs with numeric codes and safe local explanations. Timeouts/server errors remain unconfirmed; they are never retried automatically. A key being configured or a job being locally running does not establish provider acceptance. Old unconfirmed jobs remain history until reconciled.
 
-For deployment acceptance, generate one approved short reference, collect it, note its job ID, play it, sign out, reopen and sign in, then play the same ID. Restart the deployed application and repeat. Check that the stored MP4 remains in `mdcc-media` and the job points to that object. Test video seeking. This live persistence test requires the deployment URL and working database migration; local fixtures alone do not establish it. Publication review does not verify ASL accuracy: signing requires a fluent Deaf ASL reviewer.
+**Check status & save** performs status lookup (saved provider ID when available, otherwise external ID), recovers the task ID, and downloads a completed MP4 into private storage. It then links the object to the same job and sets review status. Repeated collection does not resubmit generation. Collection is an explicit admin action, not a background worker. Signed input URLs expire after one hour; temporary provider result links are not permanent playback locations. Unknown media hosts are rejected rather than broadly allowing arbitrary downloads.
 
-Official contract: https://kling.ai/document-api/api/video/motion-control/2-6
+## Saved library and provenance
+
+Saved videos pages durable records independently of the recent queue. Private/rejected videos require admin sign-in; published videos are intentionally served through the application playback route. The bucket itself remains private. Approve/reject controls do not certify ASL accuracy.
+
+The existing Job 1 video was manually imported from an owner-supplied download. File dimensions, codec, duration and storage checksum were inspected; the model label is attributed to the owner's screenshot. The UI explicitly distinguishes that import from completed MDCC API generation. Do not use it as evidence that the blocked API path succeeded.
+
+A failed public-listing write during approval attempts to restore private review. Publication is still not a database transaction: ambiguous failures need administrator reconciliation before another attempt. This is an accepted prototype limitation, not a claim of commercial reliability.
+
+CSV batch submission remains limited to the local H3 worker. Kling rows can be saved as drafts; the individual form is the implemented API route. Character Library reuse is implemented in CSV, not as a separate Kling character-selection system.
+
+## Verification boundary
+
+46 automated tests and eight isolated browser persistence checks passed at final closeout. They cover authorization/CSRF, duplicate prevention, explicit rejection versus unknown outcome, private storage ingestion, playback/ranges, missing/corrupt files, session cycling and a fresh server against retained disk records. These are simulated providers/storage, never evidence of successful paid generation.
+
+Live read-only checks confirm the existing imported MP4, its persistent job, private bucket, byte-for-byte retrieval, range response and anonymous access denial. The current live browser was signed out; a new authenticated live browser lifecycle test remains NOT TESTED. No production media was approved, rejected, deleted or corrupted during final verification.
+
+Generated signing requires fluent Deaf ASL review. It does not replace human signers, interpreters or language expertise.
+
+Provider references: [4.0 Flash contract](https://kling.ai/document-api/api/video/4-0-flash), [error codes](https://kling.ai/document-api/api/get-started/error-codes).

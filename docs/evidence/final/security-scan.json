@@ -1,0 +1,28 @@
+{
+  "scope": "Current tracked and untracked nonignored worktree, including tracked dependencies; no Git history certification",
+  "files_scanned": 855,
+  "exact_secret_matches": [],
+  "credential_or_signed_url_patterns": [],
+  "binary_assets": [
+    "docs/evidence/blog009/corrupt-video-error.png",
+    "docs/evidence/blog009/saved-video-desktop.png",
+    "docs/evidence/blog009/saved-video-mobile.png",
+    "docs/evidence/final/corrupt-video-error.png",
+    "docs/evidence/final/saved-video-desktop.png",
+    "docs/evidence/final/saved-video-mobile.png",
+    "test/fixtures/test-bars.mp4",
+    "public/assets/icon-192.png",
+    "public/assets/icon-512.png",
+    "public/assets/mdcc-logomark.jpg"
+  ],
+  "workflow": {
+    "embedded_data_urls": 0,
+    "absolute_paths": 0,
+    "credential_patterns": 0
+  },
+  "env_ignored": [
+    ".env",
+    ".env.local"
+  ],
+  "tracked_env_files": []
+}

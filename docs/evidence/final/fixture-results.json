@@ -1,0 +1,45 @@
+{
+  "scope": "Isolated disk fixture, NOT live Supabase or Kling",
+  "checked_at": "2026-12-09T18:34:00.900Z",
+  "generation_calls": 0,
+  "results": [
+    {
+      "test": "01 library listing",
+      "status": "PASS"
+    },
+    {
+      "test": "02 playable MP4",
+      "status": "PASS"
+    },
+    {
+      "test": "03 refresh",
+      "status": "PASS"
+    },
+    {
+      "test": "07 unauthorized playback",
+      "status": "PASS"
+    },
+    {
+      "test": "04 sign out/in",
+      "status": "PASS"
+    },
+    {
+      "test": "05 fresh server and repository instance from disk",
+      "status": "PASS"
+    },
+    {
+      "test": "06 metadata",
+      "status": "PASS"
+    },
+    {
+      "test": "08 missing and corrupt files",
+      "status": "PASS"
+    }
+  ],
+  "range_playback": "PASS",
+  "seeking": "PASS",
+  "keyboard_skip": "PASS",
+  "mobile_no_overflow": "PASS",
+  "full_frame": "PASS",
+  "page_errors": []
+}

@@ -3,8 +3,8 @@ const {Kling,configured,syncJob,downloadVideo}=require('../kling');
 test('Kling uses the documented motion contract and private bearer key',async()=>{
   const calls=[];const client=new Kling({KLING_API_KEY:'test-key'},async(url,init)=>{calls.push({url,init});return Response.json({code:0,data:init.method==='POST'?{id:'p1'}:[{external_id:'e1',id:'p1',status:'processing'}]});});
   await client.submit({prompt:'Neutral welcome',image:'https://image.example',video:'https://video.example',externalId:'e1'});
-  const payload=JSON.parse(calls[0].init.body);assert.equal(payload.options.external_task_id,'e1');assert.equal(payload.settings.audio,'off');assert.equal(payload.contents[0].text,'Neutral welcome');
-  assert.equal(calls[0].init.headers.Authorization,'Bearer test-key');assert.equal(calls[0].url,'https://api-singapore.klingai.com/motion-control/kling-2.6');
+  const payload=JSON.parse(calls[0].init.body);assert.equal(payload.options.external_task_id,'e1');assert.equal(payload.settings.audio,'original');assert.equal(payload.settings.duration,5);assert.equal(payload.settings.resolution,'720p');assert.equal(payload.contents[1].type,'refer_image');assert.equal(payload.contents[2].type,'feature_video');assert.equal(payload.contents[1].id,'image1');assert.equal(payload.contents[2].id,'video1');assert.match(payload.contents[0].text,/Neutral welcome/);assert.match(payload.contents[0].text,/@video1/);
+  assert.equal(calls[0].init.headers.Authorization,'Bearer test-key');assert.equal(calls[0].url,'https://api-singapore.klingai.com/omni-video/kling-4.0-flash');
   assert.equal((await client.task('e1')).id,'p1');assert.match(calls[1].url,/tasks\?external_task_ids=e1$/);
   assert.equal(configured({KLING_API_KEY:'secret',KLING_API_BASE:'https://evil.test'}),false);
 });
@@ -29,4 +29,15 @@ test('failed download retains running job for collection retry without resubmitt
 test('media downloads block arbitrary destinations and non-MP4 output',async()=>{
   let fetched=false;await assert.rejects(downloadVideo('https://127.0.0.1/private',async()=>{fetched=true;}),/unsupported/);assert.equal(fetched,false);
   await assert.rejects(downloadVideo('https://v4-kling.kechuangai.com/video',async()=>new Response('not a video')),/not an MP4/);
+});
+
+test('Kling classifies rejections but retains uncertain server failures',async()=>{
+  for(const [status,code,rejected] of [[403,1103,true],[429,1102,true],[500,5000,false]]){
+    const client=new Kling({KLING_API_KEY:'secret'},async()=>Response.json({code,message:'secret upstream content'},{status}));
+    await assert.rejects(client.task('external'),e=>{assert.equal(e.definitiveRejection,rejected);assert.match(e.safeDetail,new RegExp(String(code)));assert.doesNotMatch(e.safeDetail,/secret/);return true;});
+  }
+});
+test('Kling recovers status by saved provider ID',async()=>{
+  const client=new Kling({KLING_API_KEY:'secret'},async url=>{assert.match(url,/task_ids=provider-123$/);assert.doesNotMatch(url,/external_task_ids/);return Response.json({code:0,data:[{id:'provider-123',status:'processing'}]});});
+  assert.equal((await client.task('external','provider-123')).status,'processing');
 });

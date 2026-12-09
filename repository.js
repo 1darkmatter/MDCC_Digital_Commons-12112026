@@ -23,13 +23,17 @@ class Repository {
   createJob(value){return this.query('generation_jobs',{},'POST',value).then(rows=>rows[0]);}
   jobByExternalId(id){return this.query('generation_jobs',{provider_external_id:`eq.${id}`,select:'id,status',limit:'1'}).then(rows=>rows[0]||null);}
   klingJobs(){return this.query('generation_jobs',{select:'id,title,status,error,created_at',engine:'eq.kling_motion',status:'in.(running,uploading,failed)',order:'id.desc',limit:'100'});}
+  async klingReady(){
+    try{await this.query('generation_jobs',{select:'provider_external_id,provider_task_id',limit:'0'});return true;}
+    catch(error){if(/42703|PGRST204|PGRST205/.test(error.message))return false;throw error;}
+  }
   async signedUrl(path){
     const resp=await this.fetch(`${this.base}/storage/v1/object/sign/${BASE_BUCKET}/${path.split('/').map(encodeURIComponent).join('/')}`,{method:'POST',headers:{apikey:this.key,'Content-Type':'application/json'},body:JSON.stringify({expiresIn:3600})});
     if(!resp.ok)throw Error(`Storage signing returned ${resp.status}`);
     const data=await resp.json();if(typeof data.signedURL!=='string'||!data.signedURL.startsWith('/object/sign/'))throw Error('Invalid storage signing response.');
     return this.base+'/storage/v1'+data.signedURL;
   }
-  savedVideos(offset=0){return this.query('generation_jobs',{select:'id,title,aspect,seconds,status,error,created_at,updated_at,scene_id,engine,character',output_file:'not.is.null',order:'id.desc',limit:'21',offset:String(offset)});}
+  savedVideos(offset=0){return this.query('generation_jobs',{select:'id,title,aspect,seconds,status,error,created_at,updated_at,scene_id,engine,character,notes',output_file:'not.is.null',order:'id.desc',limit:'21',offset:String(offset)});}
   characters(){return this.query('characters',{select:'id,name,notes,filename,created_at',order:'created_at.desc'});}
   character(id){return this.query('characters',{id:`eq.${id}`,select:'*',limit:'1'}).then(rows=>rows[0]||null);}
   createCharacter(value){return this.query('characters',{},'POST',value).then(rows=>rows[0]);}
@@ -63,7 +67,7 @@ class Repository {
     const url=`${this.base}/storage/v1/object/authenticated/${BASE_BUCKET}/${path.split('/').map(encodeURIComponent).join('/')}`;
     const headers={apikey:this.key};if(range)headers.Range=range;
     const resp=await this.fetch(url,{headers});
-    if(!resp.ok)throw Error(`Storage download returned ${resp.status}`);
+    if(!resp.ok){const error=Error(`Storage download returned ${resp.status}`);error.storageStatus=resp.status;throw error;}
     return resp;
   }
   async remove(paths){

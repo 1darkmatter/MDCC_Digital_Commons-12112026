@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-11-20T21:09:27.696Z",
+  "admin_config_present": true,
+  "kling_config_present": true,
+  "kling_called": false,
+  "items": {
+    "reachable": true,
+    "rows_returned": 1
+  },
+  "jobs": {
+    "reachable": true,
+    "rows_returned": 0,
+    "records": []
+  },
+  "csv": {
+    "reachable": true,
+    "rows_returned": 0
+  },
+  "characters": {
+    "reachable": true,
+    "rows_returned": 0
+  },
+  "migration003": {
+    "reachable": false,
+    "error": "Database GET generation_jobs returned 400: {\"code\":\"42703\",\"details\":null,\"hint\":null,\"message\":\"column mdcc_generation_jobs.provider_external_id does not exist\"}"
+  },
+  "bucket": {
+    "reachable": true,
+    "public": false,
+    "file_size_limit": null
+  }
+}

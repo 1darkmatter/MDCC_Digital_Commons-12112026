@@ -1,0 +1,3 @@
+npm notice run mdcc-digital-commons-node@1.3.0 build
+npm notice run node scripts/check.js
+GoDaddy Node.js package layout: PASS

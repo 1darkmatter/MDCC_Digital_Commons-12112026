@@ -69,6 +69,18 @@ test('admin, private references, worker queue, review and publication',async()=>
     res=await call('login','POST',{email:env.ADMIN_EMAIL,password,csrf});assert.equal(res.status,200);
     saved=await (await call('saved-videos')).json();assert.equal(saved.videos[0].id,1);
     res=await call('video&id=1');assert.equal(res.status,200);assert.equal(Buffer.from(await res.arrayBuffer()).toString(),'0000ftypisom0000');
+    assert.equal(saved.videos[0].video_id,1);assert.equal(saved.videos[0].job_id,1);assert.equal(saved.videos[0].generation_status,'completed');assert.equal(saved.videos[0].review_status,'pending');
+    const storedGet=repo.get.bind(repo);repo.get=async()=>{const e=Error('missing');e.storageStatus=404;throw e;};
+    res=await call('video&id=1');assert.equal(res.status,404);assert.match((await res.json()).error,/file is missing/);
+    repo.get=async()=>{throw Error('offline');};res=await call('video&id=1');assert.equal(res.status,502);assert.match((await res.json()).error,/storage is unavailable/);repo.get=storedGet;
+    repo.queue[0].notes='Source: manually imported user-supplied download.';
+    assert.equal((await (await call('saved-videos')).json()).videos[0].generation_status,'imported');
+    const addItem=repo.addItem.bind(repo);repo.addItem=async()=>{throw Error('simulated listing failure');};
+    res=await call('approve','POST',{id:1,csrf});assert.equal(res.status,502);assert.equal(repo.queue[0].status,'review');
+    assert.equal((await fetch(base+'api?action=video&id=1')).status,404);repo.addItem=addItem;
+    const rejected=await repo.createJob({status:'review',output_file:repo.queue[0].output_file,title:'Isolated rejection'});
+    assert.equal((await call('reject','POST',{id:rejected.id,csrf})).status,200);assert.equal(rejected.status,'failed');
+    assert.equal((await fetch(base+'api?action=video&id='+rejected.id)).status,404);
     res=await call('approve','POST',{id:1,csrf});assert.equal(res.status,200);
     assert.equal(repo.queue[0].status,'published');assert.equal(repo.content.at(-1).type,'media');
     res=await call('logout','POST',{csrf});assert.equal(res.status,200);

@@ -43,3 +43,14 @@ test('Supabase adapter sends server-only key and routes database and private med
   }
   assert.match(calls.at(-1)[0],/\/object\/authenticated\/mdcc-media\/refs\/14\/1.png$/);
 });
+
+test('Kling readiness distinguishes missing migration from connection failures',async()=>{
+  const repo=new Repository({SUPABASE_URL:'https://test.supabase.co',SUPABASE_SECRET_KEY:'sb_secret_FAKE'},async()=>Response.json({code:'42703'},{status:400}));
+  assert.equal(await repo.klingReady(),false);
+  repo.fetch=async()=>Response.json([]);assert.equal(await repo.klingReady(),true);
+  repo.fetch=async()=>{throw Error('connection unavailable');};await assert.rejects(repo.klingReady(),/connection unavailable/);
+});
+test('storage errors preserve HTTP classification without disclosing upstream body',async()=>{
+  const repo=new Repository({SUPABASE_URL:'https://test.supabase.co',SUPABASE_SECRET_KEY:'sb_secret_FAKE'},async()=>new Response('private upstream details',{status:404}));
+  await assert.rejects(repo.get('videos/missing.mp4'),e=>e.storageStatus===404&&!e.message.includes('private'));
+});

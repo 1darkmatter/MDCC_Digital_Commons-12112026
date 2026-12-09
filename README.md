@@ -1,6 +1,8 @@
 # MDCC Digital Commons: GoDaddy Node.js Hosting edition
 
-**Kling motion and Saved videos:** Admin now includes individual Kling Motion Control requests, explicit result collection into private storage, and a paginated video review library. Existing installations must run `migrations/003_kling_tasks.sql` before using Kling. See [setup and live verification](docs/KLING_AND_SAVED_VIDEOS.md).
+**Final capstone checkpoint — December 9, 2026:** Version 1.3.0 uses Kling 4.0 Flash and a private saved-video review library. Live generation is BLOCKED by provider resource availability (HTTP 429/code 1102); successful paid generation is not required for this prototype closeout. The existing database already has the provider columns; do not rerun migration 003 unnecessarily. See the [final technical handoff and verification matrix](docs/FINAL_TECHNICAL_HANDOFF.md), [Blog 010 reference](docs/blog010-final-checkpoint.md), and [current video workflow](docs/KLING_AND_SAVED_VIDEOS.md).
+
+For the configured Windows checkout, run `start-mdcc-local.cmd` and open `http://localhost:3000/#admin`. The installation/deployment sections below are guidance for a separately authorized fresh environment, not actions performed during this freeze.
 
 CSV administration is available in the existing protected Admin dashboard. See [CSV-UPGRADE.md](CSV-UPGRADE.md) for the required database migration, CSV workflow, verification results, and execution limits.
 
