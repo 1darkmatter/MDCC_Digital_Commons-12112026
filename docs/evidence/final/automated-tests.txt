@@ -1,0 +1,94 @@
+npm notice run mdcc-digital-commons-node@1.3.0 test
+npm notice run node --test test
+✔ private Character Library saves approved images and reuses them in CSV jobs (216.0628ms)
+MDCC server: Error: upload failure
+    at Repo.put (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\test\characters.test.js:11:87)
+    at handleCharactersApi (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\characters-api.js:37:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Server.<anonymous> (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\server.js:183:39)
+MDCC server: Error: insert failure
+    at Repo.createCharacter (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\test\characters.test.js:10:53)
+    at handleCharactersApi (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\characters-api.js:38:32)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Server.<anonymous> (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\server.js:183:39)
+MDCC server: Error: jobs failure
+    at Repo.createJobs (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\test\characters.test.js:20:51)
+    at handleCsvApi (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\csv-api.js:140:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Server.<anonymous> (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\server.js:183:39)
+▶ private admin CSV import, validation, storage and batch queue
+  ✔ all CSV data and mutations require an admin session (51.0621ms)
+  ✔ imports and submissions enforce CSRF before writing (19.4532ms)
+  ✔ malformed CSV returns actionable validation errors with no saved batch (22.9891ms)
+  ✔ saved CSV preserves edited text and original Unicode bytes and deduplicates exact imports (31.5396ms)
+  ✔ unsupported engines and motion-reference rows stay reviewable but never queue (36.6702ms)
+  ✔ missing or mismatched filenames do not upload media or create partial jobs (29.602ms)
+  ✔ local H3 submission preserves scene content and repeated submission returns the same jobs (19.4256ms)
+  ✔ a submission already in progress rejects concurrent requests (13.0968ms)
+MDCC server: Error: Simulated private storage failure
+    at MemoryRepo.put (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\test\csv-api.test.js:81:49)
+    at handleCsvApi (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\csv-api.js:137:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Server.<anonymous> (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\server.js:183:39)
+MDCC server: Error: Simulated atomic database insert failure
+    at MemoryRepo.createJobs (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\test\csv-api.test.js:61:36)
+    at handleCsvApi (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\csv-api.js:140:29)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Server.<anonymous> (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\server.js:183:39)
+  ✔ storage and atomic queue failures clean uploaded objects and release the batch lock (38.5223ms)
+MDCC server: Error: Simulated batch metadata failure after committed jobs
+    at MemoryRepo.updateCsvBatch (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\test\csv-api.test.js:55:44)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async handleCsvApi (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\csv-api.js:148:5)
+    at async Server.<anonymous> (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\server.js:183:39)
+  ✔ retry recovers committed jobs when final batch metadata could not be saved (17.6919ms)
+✔ private admin CSV import, validation, storage and batch queue (328.7816ms)
+✔ neutral template conforms to the contract without adding a default character (1.088ms)
+✔ round trips quoted commas, CRLF, embedded quotes, Unicode, and exact prompt whitespace (0.1674ms)
+✔ accepts reordered human-readable headers and friendly engine names (0.7601ms)
+✔ supports LF, CR, and CRLF delimiters without adding a trailing empty row (0.301ms)
+✔ rejects duplicate headers after normalizing spaces and case (0.1293ms)
+✔ rejects unknown headers and missing optional-value column headers (0.0671ms)
+✔ rejects incorrect row widths and blank records (0.0963ms)
+✔ rejects duplicate scene IDs after trimming identifiers with first occurrence context (0.0992ms)
+✔ validates every required value and permits empty optional values (0.1724ms)
+✔ allows only the two declared engines and supported aspect ratios (0.1779ms)
+✔ duration is an integer in [1, 30], excluding nondecimal forms (0.6031ms)
+✔ malformed quotes report the CSV record and affected field (0.1481ms)
+✔ errors after multiline fields use logical CSV row numbers (0.0517ms)
+✔ enforces 200 data rows, allowing exactly the limit (1.6037ms)
+✔ enforces byte size rather than UTF-16 character length (40.6163ms)
+✔ enforces field lengths while retaining supplied text exactly (0.6496ms)
+✔ handles empty, BOM-only, header-only and nontext inputs without throwing (0.1205ms)
+✔ treats object prototype property names as ordinary scene IDs (0.0852ms)
+✔ exports the same dependency-free browser API without CommonJS (1.1166ms)
+✔ Kling API protects paid actions, deduplicates submissions and recovers provider timeouts (170.8895ms)
+✔ Kling uses the documented motion contract and private bearer key (11.3504ms)
+✔ Kling errors do not leak provider response bodies (0.5148ms)
+✔ completed Kling results are stored before review, and repeat sync is harmless (0.2781ms)
+✔ failed download retains running job for collection retry without resubmitting (0.0959ms)
+✔ media downloads block arbitrary destinations and non-MP4 output (0.3672ms)
+✔ Kling classifies rejections but retains uncertain server failures (0.3343ms)
+✔ Kling recovers status by saved provider ID (0.1334ms)
+✔ private reference signing uses one-hour links without exposing the server key (12.3453ms)
+✔ saved videos query is independent of recent queue entries and pages stored results (0.3712ms)
+✔ Supabase adapter sends server-only key and routes database and private media (0.7183ms)
+✔ Kling readiness distinguishes missing migration from connection failures (0.4635ms)
+✔ storage errors preserve HTTP classification without disclosing upstream body (0.1201ms)
+MDCC bootstrap storage unavailable: Error: Simulated database connection timeout
+    at repo.items (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\test\server.test.js:23:58)
+    at handleApi (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\server.js:74:28)
+    at Server.<anonymous> (C:\Users\dvmag\Documents\GitHub\MDCC_Digital_Commons-092626\server.js:183:45)
+    at Server.emit (node:events:514:20)
+    at parserOnIncoming (node:internal/http/server:1464:12)
+    at HTTPParser.parserOnHeadersComplete (node:internal/http/common:125:17)
+✔ database outage still provides a valid login session token (69.7897ms)
+✔ admin, private references, worker queue, review and publication (164.31ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 708.7412

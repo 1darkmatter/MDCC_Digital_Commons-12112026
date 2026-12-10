@@ -1,4 +1,28 @@
-# MDCC Digital Commons: GoDaddy Node.js Hosting edition
+# MDCC Digital Commons
+
+## Public capstone exhibition miniapp
+
+The complete disconnected miniapp is in [`exhibition/`](exhibition/README.md). It opens directly to Admin without login and supports CSV validation, temporary drafts, loaded image/motion references and the owner-selected saved Kling output, alongside local file preview and review. It has no live APIs or persistent uploads and requires no `.env`.
+
+**GoDaddy deployment:** `npm start` now launches the disconnected exhibition at the root URL, using the host-assigned PORT. Follow the [GoDaddy preview/publish guide](exhibition/GODADDY-UPDATE.md). The production API is not mounted by this entry point.
+
+For a local preview, run:
+
+```sh
+node exhibition/serve.cjs
+```
+
+Open **http://127.0.0.1:3002/#admin**, or double-click `exhibition/start-exhibition.cmd` on Windows. The [exhibition submission guide](exhibition/EXHIBITION-INSTRUCTIONS.md) includes course filenames, media requirements, a project statement and hosting instructions. Publish only the exhibition runtime files for the public demo.
+
+The protected application remains below and uses a separate startup command and authentication. Its live provider limitations still apply.
+
+## Protected application reference
+
+The following sections document the preserved protected prototype. They are not the current public deployment instructions. Use `start-mdcc-local.cmd` for that local application; public hosting starts the exhibition.
+
+**Final capstone checkpoint — December 9, 2026:** Version 1.3.0 uses Kling 4.0 Flash and a private saved-video review library. Live generation is BLOCKED by provider resource availability (HTTP 429/code 1102); successful paid generation is not required for this prototype closeout. The existing database already has the provider columns; do not rerun migration 003 unnecessarily. See the [final technical handoff and verification matrix](docs/FINAL_TECHNICAL_HANDOFF.md), [Blog 010 reference](docs/blog010-final-checkpoint.md), and [current video workflow](docs/KLING_AND_SAVED_VIDEOS.md).
+
+For the configured Windows checkout, run `start-mdcc-local.cmd` and open `http://localhost:3000/#admin`. The installation/deployment sections below are guidance for a separately authorized fresh environment, not actions performed during this freeze.
 
 CSV administration is available in the existing protected Admin dashboard. See [CSV-UPGRADE.md](CSV-UPGRADE.md) for the required database migration, CSV workflow, verification results, and execution limits.
 
@@ -12,7 +36,7 @@ This is a **separate package** from the earlier cPanel/PHP build. Upload this ZI
 - Supabase: durable PostgreSQL tables and a **private** Storage bucket. Data and media survive application redeployments.
 - Local Windows computer: Python worker polls the HTTPS queue and runs your own ComfyUI REF2V graph on `127.0.0.1:8188`. The GPU port remains private.
 
-This app has no npm dependencies and no build output. GoDaddy's build script validates the source layout. It needs Node.js 20+ for native `fetch`, `Request.formData()` and Web Streams. No `node_modules`, `.env` or API keys are packaged.
+GoDaddy's build script validates the source layout; there is no compiled build output. The app needs Node.js 20+ for native `fetch`, `Request.formData()` and Web Streams. Keep `.env` and API keys out of deployment archives and Git; configure secrets through the hosting environment.
 
 ## 1. Prepare Supabase
 

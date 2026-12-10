@@ -7,6 +7,7 @@ const {Readable}=require('node:stream');
 const {Repository}=require('./repository');
 const {handleCsvApi}=require('./csv-api');
 const {handleCharactersApi}=require('./characters-api');
+const {handleKlingApi}=require('./kling-api');
 
 const PUBLIC=path.join(__dirname,'public');
 const STATIC=new Map([['/','index.html'],['/index.html','index.html'],['/sw.js','sw.js'],['/manifest.webmanifest','manifest.webmanifest'],...['app.js','csv.js','app.css','mdcc-logomark.jpg','icon-192.png','icon-512.png'].map(n=>['/assets/'+n,'assets/'+n])]);
@@ -53,7 +54,7 @@ function imageType(bytes){if(bytes[0]===255&&bytes[1]===216&&bytes[2]===255)retu
 async function readBuffer(req,max){const parts=[];let size=0;for await(const p of req){size+=p.length;if(size>max)bad(413,'Upload exceeds the size limit.');parts.push(p);}return Buffer.concat(parts);}
 async function body(req,max=MAX_JSON){const raw=await readBuffer(req,max);try{const b=JSON.parse(raw.toString('utf8'));if(b&&typeof b==='object'&&!Array.isArray(b))return b;}catch{}bad(400,'Invalid JSON.');}
 async function form(req,max=MAX_MULTIPART){const raw=await readBuffer(req,max);try{const r=new Request('http://localhost/',{method:'POST',headers:{'content-type':req.headers['content-type']||''},body:raw});return await r.formData();}catch{bad(400,'Invalid multipart upload.');}}
-function staticFile(req,res,pathname){const rel=STATIC.get(pathname);if(!rel)return false;const file=path.join(PUBLIC,rel);const data=fs.readFileSync(file);res.writeHead(200,{'Content-Type':TYPES[path.extname(file)]||'application/octet-stream','Content-Length':data.length,'Cache-Control':rel==='index.html'?'no-cache':'public, max-age=3600','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);return true;}
+function staticFile(req,res,pathname){const rel=STATIC.get(pathname);if(!rel)return false;const file=path.join(PUBLIC,rel);const data=fs.readFileSync(file);res.writeHead(200,{'Content-Type':TYPES[path.extname(file)]||'application/octet-stream','Content-Length':data.length,'Cache-Control':/\.(?:html|js|css)$/.test(rel)?'no-cache':'public, max-age=3600','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);return true;}
 function loginLimit(req){const key=req.socket.remoteAddress||'unknown';const now=Date.now();const old=attempts.get(key)||[];const recent=old.filter(t=>now-t<600000);if(recent.length>=8)bad(429,'Too many attempts. Try later.');recent.push(now);attempts.set(key,recent);}
 function loginCookie(req,env){const expiry=Date.now()+8*3600000,nonce=crypto.randomBytes(24).toString('hex');return `mdcc_auth=${expiry}.${nonce}.${sign(env.SESSION_SECRET,`auth:${expiry}:${nonce}`)}; Path=/; SameSite=Strict; HttpOnly${req.socket.encrypted||req.headers['x-forwarded-proto']==='https'?'; Secure':''}`;}
 function passwordMatches(password,encoded){const p=String(encoded).split(':');if(p.length!==3||p[0]!=='scrypt'||!/^[a-f0-9]{32}$/.test(p[1])||!/^[a-f0-9]{128}$/.test(p[2]))return false;return same(crypto.scryptSync(String(password),Buffer.from(p[1],'hex'),64).toString('hex'),p[2]);}
@@ -63,10 +64,16 @@ async function handleApi(req,res,url,repo,env){
   const action=url.searchParams.get('action')||'bootstrap';
   if(['next','reference','complete','failed'].includes(action))requireWorker(req,env);
   const token=['next','reference','complete','failed'].includes(action)?'':csrf(req,res,env);
+  if(action.startsWith('kling-'))return handleKlingApi({req,res,url,repo,env,helpers:{bad,requireAdmin,checkCsrf,post,body,form,json,imageType,validText,intId}});
   if(action.startsWith('csv-'))return handleCsvApi({req,res,url,repo,env,helpers:{bad,requireAdmin,checkCsrf,post,body,form,json,imageType}});
   if(['characters','character-create','character-image'].includes(action))return handleCharactersApi({req,res,url,repo,env,helpers:{bad,requireAdmin,checkCsrf,post,form,json,imageType,validText}});
   switch(action){
-    case 'bootstrap':return json(res,{ok:true,items:await repo.items(),auth:auth(req,env),csrf:token});
+    case 'bootstrap':{
+      // A storage outage must not prevent the browser receiving its session token.
+      let items=[],storageAvailable=true;
+      try{items=await repo.items();}catch(error){storageAvailable=false;console.error('MDCC bootstrap storage unavailable:',error);}
+      return json(res,{ok:true,items,auth:auth(req,env),csrf:token,storage_available:storageAvailable});
+    }
     case 'login':{
       post(req);const b=await body(req);checkCsrf(req,b,env);loginLimit(req);
       const correct=same((b.email||'').toLowerCase(),env.ADMIN_EMAIL.toLowerCase())&&passwordMatches(b.password,env.ADMIN_PASSWORD_HASH);
@@ -83,6 +90,13 @@ async function handleApi(req,res,url,repo,env){
     }
     case 'delete':{post(req);requireAdmin(req,env);const b=await body(req);checkCsrf(req,b,env);await repo.deleteItem(intId(b.id));return json(res,{ok:true});}
     case 'jobs':{requireAdmin(req,env);return json(res,{ok:true,jobs:await repo.jobs()});}
+    case 'saved-videos':{
+      requireAdmin(req,env);if(req.method!=='GET')bad(405,'GET required.');
+      const offset=Number(url.searchParams.get('offset')||0);
+      if(!Number.isSafeInteger(offset)||offset<0)bad(400,'Invalid page offset.');
+      const rows=await repo.savedVideos(offset);
+      return json(res,{ok:true,videos:rows.slice(0,20).map(row=>({...row,video_id:row.id,job_id:row.id,provider:row.engine||'local_h3',generation_status:row.notes?.includes('Source: manually imported')?'imported':'completed',review_status:row.status==='published'?'approved':row.status==='failed'?'rejected':'pending',playback_url:`api?action=video&id=${row.id}`})),has_more:rows.length>20,offset});
+    }
     case 'job':{
       post(req);requireAdmin(req,env);const f=await form(req);checkCsrf(req,{csrf:f.get('csrf')},env);
       const title=validText(f.get('title'),120,'Title'),prompt=validText(f.get('prompt'),4000,'Prompt');
@@ -126,7 +140,13 @@ async function handleApi(req,res,url,repo,env){
     case 'approve':{
       post(req);requireAdmin(req,env);const b=await body(req);checkCsrf(req,b,env);const id=intId(b.id);
       const job=await repo.updateJob(id,{status:'published'},'review');if(!job)bad(409,'Job is not ready for review.');
-      await repo.addItem({type:'media',title:job.title,category:'Visual media',body:'Generated video reviewed for publication. Fluent ASL verification is separate.',url:`api?action=video&id=${id}`});
+      try{
+        await repo.addItem({type:'media',title:job.title,category:'Visual media',body:'Video reviewed for publication. Fluent ASL verification is separate.',url:`api?action=video&id=${id}`});
+      }catch{
+        // Compensate a failed public listing write; never leave a reported failure public.
+        const restored=await repo.updateJob(id,{status:'review'},'published').catch(()=>null);
+        bad(502,restored?'Publication failed. Video returned to private review; check existing listings before retrying.':'Publication could not be confirmed. Administrator must reconcile this job before retrying.');
+      }
       return json(res,{ok:true});
     }
     case 'reject':{
@@ -137,7 +157,13 @@ async function handleApi(req,res,url,repo,env){
       const job=await repo.job(intId(url.searchParams.get('id')));
       if(!job?.output_file||(job.status!=='published'&&!auth(req,env)))bad(404,'Video unavailable.');
       const range=req.headers.range;if(range&&!/^bytes=\d*-\d*$/.test(range))bad(416,'Invalid range.');
-      const upstream=await repo.get(job.output_file,range);
+      let upstream;
+      try{upstream=await repo.get(job.output_file,range);}
+      catch(error){
+        if(error.storageStatus===404)bad(404,'Saved video file is missing. Its job record has been retained.');
+        if(error.storageStatus===416)bad(416,'Requested video range is unavailable.');
+        bad(502,'Saved video storage is unavailable. Please try again later.');
+      }
       const headers={'Content-Type':'video/mp4','Cache-Control':'private, no-store','Accept-Ranges':upstream.headers.get('accept-ranges')||'bytes','X-Content-Type-Options':'nosniff'};
       for(const key of ['content-length','content-range'])if(upstream.headers.get(key))headers[key]=upstream.headers.get(key);
       res.writeHead(upstream.status,headers);return Readable.fromWeb(upstream.body).pipe(res);

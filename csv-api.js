@@ -9,7 +9,7 @@ function readiness(rows) {
   const errors = [];
   rows.forEach((row, index) => {
     const issue = (field, message) => errors.push({row:index + 2, field, message});
-    if (row.engine !== 'local_h3') issue('engine', 'Kling Motion is not connected in this server. Keep this row as a draft.');
+    if (row.engine !== 'local_h3') issue('engine', 'Kling Motion CSV batches are not submitted automatically. Use the Kling motion screen for an individual paid request.');
     if (row.motion_reference.trim()) issue('motion_reference', 'The current local worker has no motion-video mapping. Keep this row as a draft until that mapping is configured.');
     if (![5,10,15].includes(row.duration)) issue('duration', 'The current local worker supports 5, 10, or 15 seconds.');
     if (!row.character_reference.trim()) issue('character_reference', 'Enter the filename of an approved reference image, then attach that image when queueing.');

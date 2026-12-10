@@ -1,0 +1,254 @@
+{
+  "checked_at": "2026-11-20T21:06:36.279Z",
+  "mode": "read-only",
+  "id": "present",
+  "engine": "present",
+  "output_file": "present",
+  "status": "present",
+  "csv_batch_id": "present",
+  "provider_external_id": "Database GET generation_jobs returned 400: {\"code\":\"42703\",\"details\":null,\"hint\":null,\"message\":\"column mdcc_generation_jobs.provider_external_id does not exist\"}",
+  "provider_task_id": "Database GET generation_jobs returned 400: {\"code\":\"42703\",\"details\":null,\"hint\":null,\"message\":\"column mdcc_generation_jobs.provider_task_id does not exist\"}",
+  "exposed_schema": {
+    "mdcc_generation_jobs": {
+      "required": [
+        "id",
+        "title",
+        "prompt",
+        "aspect",
+        "seconds",
+        "status",
+        "reference_count",
+        "references",
+        "created_at",
+        "updated_at",
+        "engine",
+        "character",
+        "motion_reference",
+        "character_reference",
+        "notes"
+      ],
+      "columns": {
+        "id": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Note:\nThis is a Primary Key.<pk/>"
+        },
+        "title": {
+          "type": "string",
+          "format": "text"
+        },
+        "prompt": {
+          "type": "string",
+          "format": "text"
+        },
+        "aspect": {
+          "type": "string",
+          "format": "text"
+        },
+        "seconds": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "status": {
+          "type": "string",
+          "format": "text"
+        },
+        "reference_count": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "references": {
+          "format": "jsonb"
+        },
+        "worker_id": {
+          "type": "string",
+          "format": "text"
+        },
+        "output_file": {
+          "type": "string",
+          "format": "text"
+        },
+        "workflow_sha256": {
+          "type": "string",
+          "format": "text"
+        },
+        "error": {
+          "type": "string",
+          "format": "text"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "timestamp with time zone"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "timestamp with time zone"
+        },
+        "engine": {
+          "type": "string",
+          "format": "text"
+        },
+        "scene_id": {
+          "type": "string",
+          "format": "text"
+        },
+        "character": {
+          "type": "string",
+          "format": "text"
+        },
+        "motion_reference": {
+          "type": "string",
+          "format": "text"
+        },
+        "character_reference": {
+          "type": "string",
+          "format": "text"
+        },
+        "notes": {
+          "type": "string",
+          "format": "text"
+        },
+        "csv_batch_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Note:\nThis is a Foreign Key to `mdcc_csv_batches.id`.<fk table='mdcc_csv_batches' column='id'/>"
+        }
+      }
+    },
+    "mdcc_csv_batches": {
+      "required": [
+        "id",
+        "filename",
+        "source",
+        "original_source",
+        "source_sha256",
+        "rows",
+        "job_ids",
+        "submitting",
+        "created_at"
+      ],
+      "columns": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Note:\nThis is a Primary Key.<pk/>"
+        },
+        "filename": {
+          "type": "string",
+          "format": "text"
+        },
+        "source": {
+          "type": "string",
+          "format": "text"
+        },
+        "original_source": {
+          "type": "string",
+          "format": "text"
+        },
+        "source_sha256": {
+          "type": "string",
+          "format": "text"
+        },
+        "rows": {
+          "format": "jsonb"
+        },
+        "job_ids": {
+          "format": "jsonb"
+        },
+        "submitting": {
+          "type": "boolean",
+          "format": "boolean"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "timestamp with time zone"
+        }
+      }
+    },
+    "mdcc_characters": {
+      "required": [
+        "id",
+        "name",
+        "notes",
+        "filename",
+        "path",
+        "mime",
+        "created_at"
+      ],
+      "columns": {
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Note:\nThis is a Primary Key.<pk/>"
+        },
+        "name": {
+          "type": "string",
+          "format": "text"
+        },
+        "notes": {
+          "type": "string",
+          "format": "text"
+        },
+        "filename": {
+          "type": "string",
+          "format": "text"
+        },
+        "path": {
+          "type": "string",
+          "format": "text"
+        },
+        "mime": {
+          "type": "string",
+          "format": "text"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "timestamp with time zone"
+        }
+      }
+    },
+    "mdcc_items": {
+      "required": [
+        "id",
+        "type",
+        "title",
+        "category",
+        "body",
+        "url",
+        "created_at"
+      ],
+      "columns": {
+        "id": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Note:\nThis is a Primary Key.<pk/>"
+        },
+        "type": {
+          "type": "string",
+          "format": "text"
+        },
+        "title": {
+          "type": "string",
+          "format": "text"
+        },
+        "category": {
+          "type": "string",
+          "format": "text"
+        },
+        "body": {
+          "type": "string",
+          "format": "text"
+        },
+        "url": {
+          "type": "string",
+          "format": "text"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "timestamp with time zone"
+        }
+      }
+    }
+  },
+  "any_jobs": false
+}

@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-09",
+  "scope": "Read-only live Supabase and local HTTP; no Kling calls or production writes",
+  "checks": {
+    "items": {
+      "reachable": true,
+      "rows_observed": 4
+    },
+    "generation_jobs": {
+      "reachable": true,
+      "rows_observed": 3
+    },
+    "csv_batches": {
+      "reachable": true,
+      "rows_observed": 0
+    },
+    "characters": {
+      "reachable": true,
+      "rows_observed": 0
+    },
+    "provider_columns": true,
+    "bucket": {
+      "http_status": 200,
+      "private": true
+    },
+    "imported_video": {
+      "exists": true,
+      "status": "review",
+      "manual_import_labeled": true,
+      "model_attribution_recorded": true,
+      "bytes": 3058583,
+      "same_as_supplied_file": true
+    },
+    "storage_range": {
+      "status": 206,
+      "length": 32
+    },
+    "public_object_denied": true,
+    "anonymous_saved-videos": 401,
+    "anonymous_jobs": 401,
+    "anonymous_characters": 401,
+    "anonymous_csv-batches": 401,
+    "anonymous_kling-status": 401,
+    "anonymous_video&id=1": 404,
+    "anonymous_rest": {
+      "generation_jobs": {
+        "status": 200,
+        "returned_records": 0
+      },
+      "csv_batches": {
+        "status": 200,
+        "returned_records": 0
+      },
+      "characters": {
+        "status": 200,
+        "returned_records": 0
+      }
+    },
+    "catalog_rls_indexes_grants": "NOT TESTED: no SQL administration channel",
+    "backups": "NOT TESTED",
+    "worker_config_present": true,
+    "comfyui_endpoint": "unreachable"
+  }
+}

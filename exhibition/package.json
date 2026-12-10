@@ -1,0 +1,13 @@
+{
+  "name": "mdcc-digital-commons-exhibition",
+  "version": "1.1.0",
+  "private": true,
+  "main": "host.cjs",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node host.cjs",
+    "build": "node check.cjs",
+    "test": "node verify.cjs",
+    "preview": "node serve.cjs"
+  }
+}
