@@ -7,3 +7,6 @@ for (const asset of ['kling.js','kling-api.js','migrations/003_kling_tasks.sql',
   if (!fs.existsSync(path.join(__dirname,'..',asset))) throw Error(`Missing ${asset}`);
 }
 console.log('GoDaddy Node.js package layout: PASS');
+
+if(pkg.main!=='exhibition/host.cjs'||pkg.scripts.start!=='node exhibition/host.cjs')throw Error('Public deployment must start the disconnected exhibition.');
+require('../exhibition/check.cjs');

@@ -7,25 +7,28 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="description" content="MDCC Digital Commons: a disconnected administrative workflow demonstration by David Magnabosco for the Penn State DMD-400 capstone exhibition.">
 <title>Admin · MDCC Exhibition</title>
+<link rel="icon" type="image/png" href="assets/mdcc-emblem.png">
+<link rel="apple-touch-icon" href="assets/mdcc-emblem.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
 <aside class="rail" aria-label="Exhibition navigation">
-<a class="brand" href="#admin"><span class="monogram" aria-hidden="true">M</span><span><strong>MDCC</strong><small>Digital Commons</small></span></a>
+<a class="brand" href="#admin"><img class="brand-emblem" src="assets/mdcc-emblem.png" alt="" width="64" height="64"><span><strong>MDCC</strong><small>Digital Commons</small></span></a>
 <nav id="nav" aria-label="Main navigation"></nav>
 <div class="rail-bottom">ASL-first community media.<br><strong>Exhibition edition</strong><br>No account. No live services.</div>
 </aside>
 <div class="content">
 <header class="topbar"><button id="menu" class="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button><span class="eyebrow">Capstone / interactive prototype</span><button id="reset" class="ghost">Reset demo</button></header>
-<div class="demo-banner" role="note"><strong>Disconnected exhibition demo</strong> · Everything stays in this tab. No login, uploads to a server, generation, or public publishing. Reloading resets your demo.</div>
+<div class="demo-banner" role="note"><strong>Disconnected exhibition demo</strong> · Saved example included. Your changes stay in this tab. No login, live APIs or uploads. Reloading restores the example.</div>
 <main id="main" tabindex="-1"></main>
 <footer class="footer"><span>David Magnabosco · Penn State DMD-400</span><span>Academic prototype · Not an official MDCC service</span></footer>
 </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="assets/csv.js" defer></script>
+<script src="assets/example.js" defer></script>
 <script src="assets/demo.js" defer></script>
 </body>
 </html>

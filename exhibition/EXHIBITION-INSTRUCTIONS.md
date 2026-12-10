@@ -18,7 +18,7 @@ This checklist follows the course exhibition brief supplied for this project. Th
 - A downloadable package named `magnabosco_david-files-01.zip` supplied alongside the source.
 - `magnabosco_david-embed-01.txt`, an iframe template requiring the final hosted URL.
 
-The exhibition copy has no live generation, database, server upload, persistent library or publishing. All work clears on reset/reload. It intentionally ships with empty media libraries. The production application and its credentials are separate.
+The exhibition copy has no live generation, database, server upload, persistent library or publishing. Visitor changes clear on reset/reload. It includes the owner-selected saved output and its character/motion references. Reload restores that example. The production application and its credentials are separate.
 
 ## Prepare the exhibition media
 
@@ -28,7 +28,7 @@ The exhibition copy has no live generation, database, server upload, persistent 
 | Gallery | `magnabosco_david-gallery-image-01.jpg`, `-02.jpg`, `-03.jpg`, continuing sequentially | Minimum 3, maximum 15 images. The brief recommends 3–12. Export compressed JPEGs with neither dimension above 2000 px. |
 | Explainer video | YouTube or Vimeo video ID | Upload your presentation, then enter only the ID in the form, without a full URL or time modifier. Unlisted YouTube videos are still visible through the exhibition. |
 | Production blog | Your actual production-blog URL | Confirm the final URL. None is invented in this package. |
-| Live project link | The miniapp’s public HTTPS URL | Static hosting is still required. A GitHub source link is not the running miniapp. |
+| Live project link | The miniapp’s public HTTPS URL | The existing GoDaddy URL is the target. Update Preview and verify before Publish to Live; see GODADDY-UPDATE.md. A GitHub source link is not the running miniapp. |
 | PDF documentation | PDF file | Export your final project documentation. Suggested filename: `magnabosco_david-documentation.pdf` (the brief does not prescribe a PDF filename). |
 | Interactive download | `magnabosco_david-files-01.zip` | Use the supplied disconnected package. Do not replace it with a ZIP of the production repository. |
 | Embed | `magnabosco_david-embed-01.txt` | Replace `https://YOUR-EXHIBITION-HOST.example/` with the actual public miniapp URL and test it in the exhibition host. |
@@ -39,9 +39,9 @@ Suggested gallery sequence: Admin overview; CSV editing and validation; Characte
 ## Host and verify the interactive copy
 
 1. Read `README.md` and preview the package locally using `start-exhibition.cmd` or `node serve.cjs`.
-2. Publish only `index.html` and the three files in `assets/` to a static HTTPS host, preserving relative paths. Use a separate location from the protected production app.
+2. For the existing GoDaddy app, follow `GODADDY-UPDATE.md`; the Node start command serves the exhibition directly. Alternatively, publish `index.html` and the complete `assets/` directory to a static HTTPS host, preserving paths.
 3. Open the published root URL in a fresh browser session. It should land on Admin immediately, show the disconnected banner and make no login request.
-4. Try the CSV example, a project draft and your own local preview file. Reload and verify that the temporary records disappear. Check a narrow mobile viewport and keyboard navigation.
+4. Try the CSV example, a project draft and your own local preview file. Reload and verify that visitor changes disappear and the bundled example returns. Check a narrow mobile viewport and keyboard navigation.
 5. Replace the placeholder URL in the embed text file. Test the iframe on the actual exhibition host; file pickers, downloads and confirmation dialogs depend on the host’s iframe policy. The provided sandbox permits scripts, downloads and dialogs while withholding same-origin privileges. Use the normal project link if the host restricts interactive embeds.
 6. Capture the approved gallery images and prepare the index card. Never show passwords, API keys, `.env` contents, private storage links or private admin records.
 
@@ -53,7 +53,7 @@ MDCC Digital Commons explores an ASL-first approach to community media productio
 
 The protected prototype uses Node.js and Supabase for records and private media, with separate local-worker and Kling generation routes. This exhibition edition isolates the interface so visitors can explore preparation and review without an account or access to live services. Visitors can validate a CSV, create a temporary draft and preview their own image or video locally. The public package does not generate or publish media.
 
-Development verified automated workflow behavior and retrieval of an imported video from private storage. Successful live Kling generation through MDCC remains blocked by provider resource availability. An imported example is not evidence of successful API generation. Experimental generated signing requires review by a fluent Deaf ASL reviewer and does not replace Deaf signers, interpreters or human language expertise.
+Development verified automated workflow behavior and retrieval of an imported video from private storage. Successful live Kling generation through MDCC remains blocked by provider resource availability. The saved imported output, original prompt and loaded image/motion references are included as an owner-selected example. An imported output is not evidence of successful API generation. Experimental generated signing requires review by a fluent Deaf ASL reviewer and does not replace Deaf signers, interpreters or human language expertise.
 
 Community announcements, event information and storytelling are potential uses. Team collaboration, shared subscriptions and direct social publishing remain future opportunities. This is an academic prototype, not an official MDCC service.
 

@@ -2,9 +2,11 @@
 
 ## Public capstone exhibition miniapp
 
-The complete disconnected miniapp is in [`exhibition/`](exhibition/README.md). It opens directly to Admin without login and supports CSV validation, temporary drafts, local character images and MP4 review. It has no live APIs or persistent uploads and requires no `.env`.
+The complete disconnected miniapp is in [`exhibition/`](exhibition/README.md). It opens directly to Admin without login and supports CSV validation, temporary drafts, loaded image/motion references and the owner-selected saved Kling output, alongside local file preview and review. It has no live APIs or persistent uploads and requires no `.env`.
 
-From this repository, run:
+**GoDaddy deployment:** `npm start` now launches the disconnected exhibition at the root URL, using the host-assigned PORT. Follow the [GoDaddy preview/publish guide](exhibition/GODADDY-UPDATE.md). The production API is not mounted by this entry point.
+
+For a local preview, run:
 
 ```sh
 node exhibition/serve.cjs
@@ -14,7 +16,9 @@ Open **http://127.0.0.1:3002/#admin**, or double-click `exhibition/start-exhibit
 
 The protected application remains below and uses a separate startup command and authentication. Its live provider limitations still apply.
 
-## Protected application: GoDaddy Node.js Hosting edition
+## Protected application reference
+
+The following sections document the preserved protected prototype. They are not the current public deployment instructions. Use `start-mdcc-local.cmd` for that local application; public hosting starts the exhibition.
 
 **Final capstone checkpoint — December 9, 2026:** Version 1.3.0 uses Kling 4.0 Flash and a private saved-video review library. Live generation is BLOCKED by provider resource availability (HTTP 429/code 1102); successful paid generation is not required for this prototype closeout. The existing database already has the provider columns; do not rerun migration 003 unnecessarily. See the [final technical handoff and verification matrix](docs/FINAL_TECHNICAL_HANDOFF.md), [Blog 010 reference](docs/blog010-final-checkpoint.md), and [current video workflow](docs/KLING_AND_SAVED_VIDEOS.md).
 
