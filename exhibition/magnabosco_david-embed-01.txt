@@ -1,0 +1,10 @@
+<!-- TEMPLATE: replace the placeholder URL with the published HTTPS miniapp URL before submission. Test with the exhibition host. -->
+<iframe
+  src="https://YOUR-EXHIBITION-HOST.example/#admin"
+  title="MDCC Digital Commons — disconnected exhibition prototype"
+  width="100%"
+  height="900"
+  loading="lazy"
+  referrerpolicy="no-referrer"
+  sandbox="allow-scripts allow-downloads allow-modals">
+</iframe>
