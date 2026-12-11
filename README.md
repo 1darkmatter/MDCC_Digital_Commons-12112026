@@ -77,6 +77,8 @@ The dimmed prompt is the original example. Visitors can replace it and save a dr
 
 ## Try the exhibition
 
+**[Download the standalone miniapp ZIP](https://github.com/1darkmatter/MDCC_Digital_Commons-12112026/raw/refs/heads/main/exhibition/magnabosco_david-files-01.zip)** · 11.9 MB. Extract the ZIP and run `node serve.cjs`. It includes only the disconnected demo and its media.
+
 With **Node.js 20 or newer**, run:
 
 ```sh
