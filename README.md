@@ -77,9 +77,29 @@ The dimmed prompt is the original example. Visitors can replace it and save a dr
 
 ## Try the exhibition
 
-**[Download the standalone miniapp ZIP](https://github.com/1darkmatter/MDCC_Digital_Commons-12112026/raw/refs/heads/main/exhibition/magnabosco_david-files-01.zip)** · 11.9 MB. Extract the ZIP and run `node serve.cjs`. It includes only the disconnected demo and its media.
+Two packages are available. Choose the standalone miniapp to experience the demo, or the full repository to explore the complete project source.
 
-With **Node.js 20 or newer**, run:
+### 01 / Standalone miniapp
+
+**[Download miniapp ZIP](https://github.com/1darkmatter/MDCC_Digital_Commons-12112026/raw/refs/heads/main/exhibition/magnabosco_david-files-01.zip)** · 11.9 MB
+
+Contains only the disconnected interactive demo, its bundled media, and its own README with launch instructions. No production backend, database setup, or API keys are required.
+
+Extract the ZIP. With **Node.js 20 or newer**, run:
+
+```sh
+node serve.cjs
+```
+
+On Windows, you can also double-click `start-exhibition.cmd`.
+
+### 02 / Full GitHub source package
+
+**[Download full repository ZIP](https://github.com/1darkmatter/MDCC_Digital_Commons-12112026/archive/refs/heads/main.zip)** · or use GitHub's **Code → Download ZIP**.
+
+This is the complete project repository, including the exhibition miniapp, the protected application source, development documentation, database schema, and tests. It is intended for source-code exploration, not required to run the standalone demo.
+
+To clone the full repository and start its exhibition edition:
 
 ```sh
 git clone https://github.com/1darkmatter/MDCC_Digital_Commons-12112026.git
@@ -87,9 +107,11 @@ cd MDCC_Digital_Commons-12112026
 node exhibition/serve.cjs
 ```
 
-Open **[http://127.0.0.1:3002/#admin](http://127.0.0.1:3002/#admin)**. On Windows, you can also double-click [start-exhibition.cmd](exhibition/start-exhibition.cmd).
+The full repository includes its own main README and the [exhibition README](exhibition/README.md).
 
-The exhibition opens directly to Admin. It needs no login, package installation, database, API keys or `.env`.
+### Explore the demo
+
+Both launch methods open **[http://127.0.0.1:3002/#admin](http://127.0.0.1:3002/#admin)**. The exhibition opens directly to Admin without an account.
 
 1. Load the example in **CSV workspace** and validate its scene rows.
 2. Open **Prepare video** to inspect the prompt and loaded references, then save a draft.
@@ -97,7 +119,5 @@ The exhibition opens directly to Admin. It needs no login, package installation,
 4. Reload or use **Reset demo** to restore the bundled example.
 
 Visitor-selected files and edits stay in memory in the browser tab. Reloading clears those changes. Generation and publication are disconnected.
-
-The demo runs locally without accounts, API calls or publication. Media and temporary edits stay in the browser tab. The saved result is an existing manually imported example.
 
 **Created by David Magnabosco. Academic prototype, not an official MDCC service.**
