@@ -20,7 +20,7 @@ async function verify(){
    assert.equal(response.status,200,path);
    await response.arrayBuffer();
   }
-  for(const path of ['/.env','/.env.local','/api','/api?action=bootstrap','/serve.cjs','/host.cjs','/server.js','/repository.js','/README.md','/.git/config','/worker/worker_config.json','/assets/%2e%2e/.env','/assets/%2e%2e%2f.env']){
+  for(const path of ['/.env','/.env.local','/api','/api?action=bootstrap','/serve.cjs','/host.cjs','/server.js','/repository.js','/README.md','/EXHIBITION-INSTRUCTIONS.md','/GODADDY-UPDATE.md','/.git/config','/worker/worker_config.json','/assets/%2e%2e/.env','/assets/%2e%2e%2f.env']){
    const response=await fetch(base+path);
    assert.equal(response.status,404,path);
    assert.equal(await response.text(),'Not found.');

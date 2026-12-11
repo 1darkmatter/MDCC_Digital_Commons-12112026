@@ -46,8 +46,6 @@ Publish those files with their directory structure to a static HTTPS host. Do no
 
 The local preview server allowlists only these files and accepts GET/HEAD only. Its checks can be rerun with `node verify.cjs`. The HTML Content Security Policy blocks API connections, form actions, frames and workers. Keep that policy intact when hosting; a separate static origin avoids inheriting the production application’s service worker or cookies. For the existing GoDaddy app, the repository now uses `exhibition/host.cjs` as its start/main entry and supports the host-assigned PORT. The standalone package also has its own `npm start` and `npm run build`. See [GODADDY-UPDATE.md](GODADDY-UPDATE.md) for preview, publish and recovery steps. A retirement script removes the previous app’s worker caches on that origin; this edition registers no new worker.
 
-See [EXHIBITION-INSTRUCTIONS.md](EXHIBITION-INSTRUCTIONS.md) for the course submission checklist, filenames and project statement. The included embed file is a template until a real public URL replaces its placeholder.
-
 The sidebar logo, browser icon and touch icon use the owner's supplied **Isolated Maryland Three-Hand Emblem.png**, copied unchanged as `assets/mdcc-emblem.png`. Its shape, colors and aspect ratio are preserved; CSS controls only its display size.
 
 ## Verification scope
